@@ -1,0 +1,1206 @@
+#include "sfgCrossingControlSamples.hxx"
+
+// max values for vector an matrix output vars
+const int NMAXHIT = 1000;
+const int NMAXNODE = 1000;
+const int MAXMATCH = 1000; // max nr manually matched track segment groups per evt
+const int MAXSFGSEG = 1000; // max nr sfg segments in manually matched groups
+
+
+// since
+// int SubDetId::NumberOfSetBits(unsigned long v){
+// is private, copy it here to use anyway.
+int NumberOfSetBits(unsigned long v){
+    int c; // c accumulates the total bits set in v
+    for (c = 0; v; c++){
+        v &= v - 1; // clear the least significant bit set
+    }
+    return c;
+}
+
+
+//********************************************************************
+sfgCrossingControlSamples::sfgCrossingControlSamples(AnalysisAlgorithm *ana) : baseUpgradeAnalysis(ana){
+//********************************************************************
+
+  // Add the package version
+  ND::versioning().AddPackage("sfgCrossingControlSamples", anaUtils::GetSoftwareVersionFromPath((std::string)getenv("UPGRADECOSMICSANALYSISROOT")));
+
+}
+
+//********************************************************************
+bool sfgCrossingControlSamples::Initialize(){
+//********************************************************************
+
+  // Initialize the base class
+  if(!baseUpgradeAnalysis::Initialize()) return false;
+
+  // Define categories
+  anaUtils::AddStandardCategories();
+
+  // Minimum accum level to save event into the output Micro-trees
+  SetMinAccumCutLevelToSave(ND::params().GetParameterI("sfgCrossingControlSamples.MinAccumLevelToSave"));
+
+  // Whether to save SFG hits or nodes
+  SaveSFGHits = (bool)ND::params().GetParameterI("sfgCrossingControlSamples.SaveSFGHits");
+  SaveSFGNodes = (bool)ND::params().GetParameterI("sfgCrossingControlSamples.SaveSFGNodes");
+
+  return true;
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineSelections(){
+//********************************************************************
+
+    sel().AddSelection("sfgCrossingSelection","upgrade cosmic muon selection", new sfgCrossingSelection(false));
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineCorrections(){
+//********************************************************************
+
+  // Default corrections
+  baseUpgradeAnalysis::DefineCorrections();
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineSystematics(){
+//********************************************************************
+
+  // Default systematics
+  baseUpgradeAnalysis::DefineSystematics();
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineConfigurations(){
+//********************************************************************
+
+  // Default configurations
+  baseUpgradeAnalysis::DefineConfigurations();
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillConfigTree(){
+//********************************************************************
+
+  // FOR NOW DO NOTHING
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillCategories(){
+//********************************************************************
+
+  anaUtils::FillCategories(&GetEvent(), static_cast<AnaTrack*>(box().MainTrack),"", SubDetId::kSFG, false, true); // antinu: false, sand: true
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineMicroTrees(bool addBase){
+//********************************************************************
+
+  // Basic information by default
+  if(addBase) baseUpgradeAnalysis::DefineMicroTrees(addBase);
+
+  // ---- Define variables to be saved in micro tree ----
+  // (True information -- for main track)
+  AddVarI(output(),truetrk_pdg,"truetrk_pdg");
+  AddVarF(output(),truetrk_inip,"truetrk_inip");
+  AddVar3VF(output(),truetrk_inipos,"truetrk_inipos");
+  AddVar3VF(output(),truetrk_inidir,"truetrk_inidir");
+  AddVar3VF(output(),truetrk_finpos,"truetrk_finpos");
+  AddVarF(output(),truetrk_hatp,"truetrk_hatp");
+  AddVarF(output(),truetrk_sfgp,"truetrk_sfgp");
+
+  AddVar3VF(output(),truetrk_sfg_inipos,"truetrk_sfg_inipos");
+  AddVar3VF(output(),truetrk_sfg_finpos,"truetrk_sfg_finpos");
+  AddVar3VF(output(),truetrk_sfginidir,"truetrk_sfginidir");
+  AddVarI(output(),truetrk_sfgstop,"truetrk_sfgstop");
+
+  //AddVarI(output(),truetrk_ndetcross,"truetrk_ndetcross");
+  //AddVarI(output(),truetrk_ntof,"truetrk_ntof");
+  AddVarVI(output(),truetrk_crossing_all_detenums,"truetrk_crossing_all_detenums",truetrk_ndetcross);
+  //AddVarVI(output(),truetrk_crossing_all_tofenums,"truetrk_crossing_all_tofenums",truetrk_ntof);
+  AddVarI(output(),truetrk_crossing_sum,"truetrk_crossing_sum");
+  AddVarI(output(),truetrk_crossing_det1,"truetrk_crossing_det1");
+  AddVarF(output(),truetrk_crossing_det1_inip,"truetrk_crossing_det1_inip");
+  AddVarF(output(),truetrk_crossing_det1_exip,"truetrk_crossing_det1_exip");
+  AddVar3VF(output(),truetrk_crossing_det1_inipos,"truetrk_crossing_det1_inipos")
+  AddVar3VF(output(),truetrk_crossing_det1_finpos,"truetrk_crossing_det1_finpos")
+  AddVarF(output(),truetrk_crossing_det1_len,"truetrk_crossing_det1_len");
+  AddVarI(output(),truetrk_crossing_det1_detenum,"truetrk_crossing_det1_detenum");
+
+  AddVarI(output(),truetrk_crossing_det2,"truetrk_crossing_det2");
+  AddVarF(output(),truetrk_crossing_det2_inip,"truetrk_crossing_det2_inip");
+  AddVarF(output(),truetrk_crossing_det2_exip,"truetrk_crossing_det2_exip");
+  AddVar3VF(output(),truetrk_crossing_det2_inipos,"truetrk_crossing_det2_inipos")
+  AddVar3VF(output(),truetrk_crossing_det2_finpos,"truetrk_crossing_det2_finpos")
+  AddVarF(output(),truetrk_crossing_det2_len,"truetrk_crossing_det2_len");
+  AddVarI(output(),truetrk_crossing_det2_detenum,"truetrk_crossing_det2_detenum");
+
+  AddVarI(output(),truetrk_crossing_sfg,"truetrk_crossing_sfg");
+  AddVarI(output(),truetrk_crossing_that,"truetrk_crossing_that");
+  AddVarI(output(),truetrk_crossing_bhat,"truetrk_crossing_bhat");
+  AddVarI(output(),truetrk_crossing_tpc,"truetrk_crossing_tpc");
+  AddVarI(output(),truetrk_crossing_p0d,"truetrk_crossing_p0d");
+  AddVarI(output(),truetrk_crossing_tof,"truetrk_crossing_tof");
+
+  AddVarF(output(),truetrk_crossing_sfg_inip,"truetrk_crossing_sfg_inip");
+  AddVarF(output(),truetrk_crossing_sfg_exip,"truetrk_crossing_sfg_exip");
+  AddVar3VF(output(),truetrk_crossing_sfg_inipos,"truetrk_crossing_sfg_inipos")
+  AddVar3VF(output(),truetrk_crossing_sfg_finpos,"truetrk_crossing_sfg_finpos")
+  AddVarF(output(),truetrk_crossing_sfg_len,"truetrk_crossing_sfg_len");
+
+  // (Recon information -- event)
+  AddVarVF(output(),event_sfgobj_time,"event_sfgobj_time",event_nsfgobj);
+  AddVarI(output(),event_nsfgtpcobj,"event_nsfgtpcobj");
+  AddVarI(output(),event_nsfghatobj,"event_nsfghatobj");
+
+  // (Recon information -- main track)
+  // TODO clear out what is not used
+  AddVar3VF(output(),seletrk_inipos,"seletrk_inipos");
+  AddVarF(output(),seletrk_inip,"seletrk_inip");
+  AddVar3VF(output(),seletrk_inidir,"seletrk_inidir");
+  AddVar3VF(output(),seletrk_finpos,"seletrk_finpos");
+  AddVarF(output(),seletrk_vertangle,"seletrk_vertangle");
+
+  AddVarF(output(),seletrk_that_ymin,"seletrk_that_ymin");
+  AddVarF(output(),seletrk_bhat_ymax,"seletrk_bhat_ymax");
+  AddVar4VF(output(),seletrk_hat_llh,"seletrk_hat_llh");
+
+  AddVar3VF(output(),seletrk_sfg_inipos,"seletrk_sfg_inipos");
+  AddVar3VF(output(),seletrk_sfg_finpos,"seletrk_sfg_finpos");
+
+  AddVar3VF(output(),seletrk_that_inipos,"seletrk_that_inipos");
+  AddVar3VF(output(),seletrk_that_finpos,"seletrk_that_finpos");
+  AddVar3VF(output(),seletrk_bhat_inipos,"seletrk_bhat_inipos");
+  AddVar3VF(output(),seletrk_bhat_finpos,"seletrk_bhat_finpos");
+  AddVar3VF(output(),seletrk_tpc1_inipos,"seletrk_tpc1_inipos");
+  AddVar3VF(output(),seletrk_tpc1_finpos,"seletrk_tpc1_finpos");
+
+  AddVarF(output(),seletrk_that_inip,"seletrk_that_inip");
+  AddVarF(output(),seletrk_bhat_inip,"seletrk_bhat_inip");
+  AddVarF(output(),seletrk_tpc1_inip,"seletrk_tpc1_inip");
+  AddVarI(output(),seletrk_that_nnode,"seletrk_that_nnode");
+  AddVarI(output(),seletrk_bhat_nnode,"seletrk_bhat_nnode");
+  AddVarI(output(),seletrk_tpc1_nnode,"seletrk_tpc1_nnode");
+
+  AddVar3VF(output(),seletrk_sfginidir,"seletrk_sfginidir");
+
+  // sfg track segments on the global track
+  AddVarI(output(),seletrk_nsfgseg,"seletrk_nsfgseg");
+  AddVarVF(output(),seletrk_sfgedep,"seletrk_sfgedep",seletrk_nsfgseg);
+  AddVarF(output(),seletrk_sfgedep_sum,"seletrk_sfgedep_sum");
+  AddVarVF(output(),seletrk_sfglen,"seletrk_sfglen",seletrk_nsfgseg);
+  AddVarF(output(),seletrk_sfglen_from_nodes,"seletrk_sfglen_from_nodes");
+
+  // tof segments on the main track
+  AddVarI(output(),seletrk_ntofseg,"seletrk_ntofseg");
+  AddVarF(output(),seletrk_tof_timeA,"seletrk_tof_timeA")
+  AddVarF(output(),seletrk_tof_timeB,"seletrk_tof_timeB")
+  AddVarI(output(),seletrk_tof_detenumA,"seletrk_tof_detenumA")
+  AddVarI(output(),seletrk_tof_detenumB,"seletrk_tof_detenumB")
+
+  // sfg track hits
+  AddVarMF(output(),seletrk_sfghit_pos,"seletrk_sfghit_pos",seletrk_nsfghit,-NMAXHIT,3);
+  AddVarVF(output(),seletrk_sfghit_charge,"seletrk_sfghit_charge",seletrk_nsfghit);
+
+  // sfg track nodes
+  AddVarVF(output(),seletrk_sfgnode_nr,"seletrk_sfgnode_nr",seletrk_nsfgnode);
+  AddVarMF(output(),seletrk_sfgnode_pos,"seletrk_sfgnode_pos",seletrk_nsfgnode,-NMAXNODE,3);
+  AddVarVF(output(),seletrk_sfgnode_edepo,"seletrk_sfgnode_edepo",seletrk_nsfgnode);
+  AddVarVF(output(),seletrk_sfgnode_edepo_smooth,"seletrk_sfgnode_edepo_smooth",seletrk_nsfgnode);
+
+  // (Recon information -- individual subdetector segments)
+
+  // manually matched segments
+  // one entry per matched group of subdet segments
+  AddVarVF(output(),matched_sfg_edep_sum,"matched_sfg_edep_sum",nmatched);
+  AddVarVF(output(),matched_momloss,"matched_momloss",nmatched);
+  AddVarVF(output(),matched_eneloss,"matched_eneloss",nmatched);
+  AddVarVF(output(),matched_subdet1_inip,"matched_subdet1_inip",nmatch_subdet1);
+  AddVarVF(output(),matched_subdet2_inip,"matched_subdet2_inip",nmatch_subdet2);
+  AddVarMF(output(),matched_subdet1_inipos,"matched_subdet1_inipos",nmatch_subdet1,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_subdet2_inipos,"matched_subdet2_inipos",nmatch_subdet1,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_subdet1_finpos,"matched_subdet1_finpos",nmatch_subdet1,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_subdet2_finpos,"matched_subdet2_finpos",nmatch_subdet1,-MAXSFGSEG,3);
+   
+  // angles and orthogonal distances between segments
+  // TODO update and do only d1 for closest start/end points
+  // once track sense is reliable
+  AddVarVF(output(),matched_sfg_subdet1_seg_d1,"matched_sfg_subdet1_seg_d1",nmatch_subdet1);
+  AddVarVF(output(),matched_sfg_subdet1_seg_d2,"matched_sfg_subdet1_seg_d2",nmatch_subdet1);
+  AddVarVF(output(),matched_sfg_subdet1_seg_angle,"matched_sfg_subdet1_seg_angle",nmatch_subdet1);
+  AddVarVF(output(),matched_sfg_subdet2_seg_d1,"matched_sfg_subdet2_seg_d1",nmatch_subdet2);
+  AddVarVF(output(),matched_sfg_subdet2_seg_d2,"matched_sfg_subdet2_seg_d2",nmatch_subdet2);
+  AddVarVF(output(),matched_sfg_subdet2_seg_angle,"matched_sfg_subdet2_seg_angle",nmatch_subdet2);
+
+  // details on the sfg segments that are part of manually matched track groups
+  AddVarMF(output(),matched_sfg_inipos,"matched_sfg_inipos",nmatchsfg,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_sfg_finpos,"matched_sfg_finpos",nmatchsfg,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_sfg_inidir,"matched_sfg_inidir",nmatchsfg,-MAXSFGSEG,3);
+  AddVarMF(output(),matched_sfg_findir,"matched_sfg_findir",nmatchsfg,-MAXSFGSEG,3);
+  AddVarVF(output(),matched_sfgnode_nr,"matched_sfgnode_nr",nsfgnodes_matched);
+  AddVarMF(output(),matched_sfgnode_pos,"matched_sfgnode_pos",nsfgnodes_matched,-NMAXNODE,3);
+  AddVarVF(output(),matched_sfgnode_edepo,"matched_sfgnode_edepo",nsfgnodes_matched);
+  AddVarVF(output(),matched_sfgnode_edepo_smooth,"matched_sfgnode_edepo_smooth",nsfgnodes_matched);
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::DefineTruthTree(){
+//********************************************************************
+
+  // Basic information by default
+  baseUpgradeAnalysis::DefineTruthTree();
+
+  // ---- Define variables to be saved in truth tree ----
+  AddVarI(output(),true_ntracks,"true_ntracks");
+  AddVarVI(output(),truetrk_crossing_all_detenums,"truetrk_crossing_all_detenums",truetrk_ndetcross);
+  //AddVarVI(output(),truetrk_crossing_all_tofenums,"truetrk_crossing_all_tofenums",truetrk_ntof);
+
+    AddVarI(output(),truetrk_pdg,"truetrk_pdg");
+  AddVarF(output(),truetrk_inip,"truetrk_inip");
+  AddVar3VF(output(),truetrk_inipos,"truetrk_inipos");
+  AddVar3VF(output(),truetrk_inidir,"truetrk_inidir");
+  AddVar3VF(output(),truetrk_finpos,"truetrk_finpos");
+  AddVarF(output(),truetrk_hatp,"truetrk_hatp");
+  AddVarF(output(),truetrk_sfgp,"truetrk_sfgp");
+
+  AddVar3VF(output(),truetrk_sfg_inipos,"truetrk_sfg_inipos");
+  AddVar3VF(output(),truetrk_sfg_finpos,"truetrk_sfg_finpos");
+  AddVar3VF(output(),truetrk_sfginidir,"truetrk_sfginidir");
+  AddVarI(output(),truetrk_sfgstop,"truetrk_sfgstop");
+
+  AddVarI(output(),truetrk_crossing_sum,"truetrk_crossing_sum");
+  AddVarI(output(),truetrk_crossing_det1,"truetrk_crossing_det1");
+  AddVarF(output(),truetrk_crossing_det1_inip,"truetrk_crossing_det1_inip");
+  AddVarF(output(),truetrk_crossing_det1_exip,"truetrk_crossing_det1_exip");
+  AddVar3VF(output(),truetrk_crossing_det1_inipos,"truetrk_crossing_det1_inipos")
+  AddVar3VF(output(),truetrk_crossing_det1_finpos,"truetrk_crossing_det1_finpos")
+  AddVarF(output(),truetrk_crossing_det1_len,"truetrk_crossing_det1_len");
+  AddVarI(output(),truetrk_crossing_det1_detenum,"truetrk_crossing_det1_detenum");
+  AddVarI(output(),truetrk_crossing_det2,"truetrk_crossing_det2");
+  AddVarF(output(),truetrk_crossing_det2_inip,"truetrk_crossing_det2_inip");
+  AddVarF(output(),truetrk_crossing_det2_exip,"truetrk_crossing_det2_exip");
+  AddVar3VF(output(),truetrk_crossing_det2_inipos,"truetrk_crossing_det2_inipos")
+  AddVar3VF(output(),truetrk_crossing_det2_finpos,"truetrk_crossing_det2_finpos")
+  AddVarF(output(),truetrk_crossing_det2_len,"truetrk_crossing_det2_len");
+  AddVarI(output(),truetrk_crossing_det2_detenum,"truetrk_crossing_det2_detenum");
+  AddVarI(output(),truetrk_crossing_that,"truetrk_crossing_that");
+  AddVarI(output(),truetrk_crossing_bhat,"truetrk_crossing_bhat");
+  AddVarI(output(),truetrk_crossing_tpc,"truetrk_crossing_tpc");
+  AddVarI(output(),truetrk_crossing_p0d,"truetrk_crossing_p0d");
+  AddVarI(output(),truetrk_crossing_sfg,"truetrk_crossing_sfg");
+  AddVarI(output(),truetrk_crossing_tof,"truetrk_crossing_tof");
+  AddVarF(output(),truetrk_crossing_sfg_inip,"truetrk_crossing_sfg_inip");
+  AddVarF(output(),truetrk_crossing_sfg_exip,"truetrk_crossing_sfg_exip");
+  AddVar3VF(output(),truetrk_crossing_sfg_inipos,"truetrk_crossing_sfg_inipos")
+  AddVar3VF(output(),truetrk_crossing_sfg_finpos,"truetrk_crossing_sfg_finpos")
+  AddVarF(output(),truetrk_crossing_sfg_len,"truetrk_crossing_sfg_len");
+
+
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillMicroTrees(bool addBase){
+//********************************************************************
+
+  // Basic information by default
+  if(addBase) baseUpgradeAnalysis::FillMicroTreesBase(addBase);
+
+  // Fill reconstruction information in the micro tree
+  FillMicroTreeRecon();
+
+  // Fill truth information in the micro tree
+  FillMicroTreeTrue();
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillMicroTreeRecon(){
+//********************************************************************
+
+  // manually matched segments for events with only stopping tracks
+  if(box().MatchCandSFG_Subdet1_Subdet2.size()==0 && box().MatchCandSFG_Subdet1.size() > 0) {
+
+    for (auto match_group : box().MatchCandSFG_Subdet1) {
+      float before_mom = 0;
+      float det1_inipos[3];
+      float det1_finpos[3];
+      float sfg_inipos[3];
+      float sfg_finpos[3];
+      float det1_inidir[3];
+      float det1_findir[3];
+      float det1_posvec[3];
+      float sfg_inidir[3];
+      float sfg_findir[3];
+      std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
+      AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
+      if (before_trk->nHATSegments > 0) {
+        for (int i=0; i<before_trk->nHATSegments; i++) {
+          AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
+          if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+            before_mom = before_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det1_inipos[j] = before_p->PositionStart[j];
+              det1_finpos[j] = before_p->PositionEnd[j];
+              det1_inidir[j] = before_p->DirectionStart[j];
+              det1_findir[j] = before_p->DirectionEnd[j];
+              det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+          }
+        }
+      } else if (before_trk->nTPCSegments > 0) {
+        // only save TPC1
+        AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
+        if (before_p) {
+          before_mom = before_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det1_inipos[j] = before_p->PositionStart[j];
+            det1_finpos[j] = before_p->PositionEnd[j];
+            det1_inidir[j] = before_p->DirectionStart[j];
+            det1_findir[j] = before_p->DirectionEnd[j];
+            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+        }
+      } else if (before_trk->nP0DSegments > 0) {
+        AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
+        if (before_p) {
+          //before_mom = before_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det1_inipos[j] = before_p->PositionStart[j];
+            det1_finpos[j] = before_p->PositionEnd[j];
+            det1_inidir[j] = before_p->DirectionStart[j];
+            det1_findir[j] = before_p->DirectionEnd[j];
+            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+        }
+      }
+      // sfg Edep 
+      float edep_sum = 0;
+      std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
+      int count= 0;
+      for (auto sfg_cand : sfg_cands) {
+        AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
+        if (!sfg_trk) continue;
+
+        AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
+        if (!sfg_seg) continue;
+        // use pos and dir of longest segment later for angles
+        output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
+        output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
+        output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
+        output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
+        output().IncrementCounter(nmatchsfg);
+        if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
+        if (SaveSFGNodes) {
+          std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
+          for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
+
+            AnaNode *node = sfg_seg->Nodes[i];
+            if (!node) continue;
+
+            output().FillVectorVar(matched_sfgnode_nr,i);
+
+            // Position
+            output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
+
+            // Energy deposition
+            output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
+            // Smoothed energy deposition
+            output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
+            // Update counter
+            output().IncrementCounter(nsfgnodes_matched);
+
+          } // End of SFG node loop
+        }
+        if (count == 0) {
+          for (int j=0; j<3; j++) {
+            sfg_inipos[j] = sfg_seg->PositionStart[j];
+            sfg_finpos[j] = sfg_seg->PositionEnd[j];
+            sfg_inidir[j] = sfg_seg->DirectionStart[j];
+            sfg_findir[j] = sfg_seg->DirectionEnd[j];
+          }
+          count++;
+        }
+      }
+      
+      // all angles and offsets calculated wrt longest sfgd segment
+      float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
+      float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
+      float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
+      output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
+      output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
+      output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
+
+      // Save to output
+      output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
+      output().IncrementCounter(nmatched);
+      output().FillVectorVar(matched_subdet1_inip,before_mom);
+      output().IncrementCounter(nmatch_subdet1);
+      
+    }
+  }
+  if(box().MatchCandSFG_Subdet1_Subdet2.size()>0) {
+
+    for (auto match_group : box().MatchCandSFG_Subdet1_Subdet2) {
+
+      float before_mom = 0;
+      float after_mom = 0;
+      float det1_inipos[3];
+      float det1_finpos[3];
+      float sfg_inipos[3];
+      float sfg_finpos[3];
+      float det2_inipos[3];
+      float det2_finpos[3];
+      float det1_inidir[3];
+      float det1_findir[3];
+      float det1_posvec[3];
+      float sfg_inidir[3];
+      float sfg_findir[3];
+      float det2_inidir[3];
+      float det2_findir[3];
+      float det2_posvec[3];
+      std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
+      AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
+      if (before_trk->nHATSegments > 0) {
+        for (int i=0; i<before_trk->nHATSegments; i++) {
+          AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
+          if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+            before_mom = before_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det1_inipos[j] = before_p->PositionStart[j];
+              det1_finpos[j] = before_p->PositionEnd[j];
+              det1_inidir[j] = before_p->DirectionStart[j];
+              det1_findir[j] = before_p->DirectionEnd[j];
+              det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+          }
+        }
+      } else if (before_trk->nTPCSegments > 0) {
+        // only save TPC1
+        AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
+        if (before_p) {
+          before_mom = before_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det1_inipos[j] = before_p->PositionStart[j];
+            det1_finpos[j] = before_p->PositionEnd[j];
+            det1_inidir[j] = before_p->DirectionStart[j];
+            det1_findir[j] = before_p->DirectionEnd[j];
+            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+        }
+      } else if (before_trk->nP0DSegments > 0) {
+        AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
+        if (before_p) {
+          //before_mom = before_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det1_inipos[j] = before_p->PositionStart[j];
+            det1_finpos[j] = before_p->PositionEnd[j];
+            det1_inidir[j] = before_p->DirectionStart[j];
+            det1_findir[j] = before_p->DirectionEnd[j];
+            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+        }
+      }
+      // track after sfg
+      std::shared_ptr<AnaParticleMomB> after_cand = std::get<2>(match_group);
+      AnaTrackB *after_trk = dynamic_cast<AnaTrackB*>(after_cand.get());
+      if (after_trk->nHATSegments > 0) {
+        for (int i=0; i<after_trk->nHATSegments; i++) {
+          AnaHATParticle *after_p = dynamic_cast<AnaHATParticle*>(after_trk->HATSegments[i]);
+          if (after_p->PositionStart[1] < 0 && after_p->Momentum > 0) {
+            after_mom = after_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det2_inipos[j] = after_p->PositionStart[j];
+              det2_finpos[j] = after_p->PositionEnd[j];
+              det2_inidir[j] = after_p->DirectionStart[j];
+              det2_findir[j] = after_p->DirectionEnd[j];
+              det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
+          }
+        }
+      } else if (after_trk->nTPCSegments > 0) {
+        AnaTPCParticle *after_p = dynamic_cast<AnaTPCParticle*>(after_trk->TPCSegments[0]);
+        if (after_p) {
+          after_mom = after_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det2_inipos[j] = after_p->PositionStart[j];
+            det2_finpos[j] = after_p->PositionEnd[j];
+            det2_inidir[j] = after_p->DirectionStart[j];
+            det2_findir[j] = after_p->DirectionEnd[j];
+            det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
+        }
+      } else if (after_trk->nP0DSegments > 0) {
+        AnaP0DParticleB* after_p = dynamic_cast<AnaP0DParticleB*>(after_trk->P0DSegments[0]);
+        if (after_p) {
+          //after_mom = after_p->Momentum;
+          for (int j=0; j<3; j++) {
+            det2_inipos[j] = after_p->PositionStart[j];
+            det2_finpos[j] = after_p->PositionEnd[j];
+            det2_inidir[j] = after_p->DirectionStart[j];
+            det2_findir[j] = after_p->DirectionEnd[j];
+            det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+          }
+          output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
+        }
+      }
+      // sfg Edep 
+      float edep_sum = 0;
+      std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
+      int count= 0;
+      for (auto sfg_cand : sfg_cands) {
+        AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
+        if (!sfg_trk) continue;
+
+        AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
+        if (!sfg_seg) continue;
+
+        output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
+        output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
+        output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
+        output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
+        output().IncrementCounter(nmatchsfg);
+
+        if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
+
+        if (SaveSFGNodes) {
+          std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
+          for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
+
+            AnaNode *node = sfg_seg->Nodes[i];
+            if (!node) continue;
+
+            // Position
+            output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
+
+            // Energy deposition
+            output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
+            // Smoothed energy deposition
+            output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
+            // Update counter
+            output().IncrementCounter(nsfgnodes_matched);
+
+          } // End of SFG node loop
+        }
+
+        // use pos and dir of longest segment later for angles
+        if (count == 0) {
+          for (int j=0; j<3; j++) {
+            sfg_inipos[j] = sfg_seg->PositionStart[j];
+            sfg_finpos[j] = sfg_seg->PositionEnd[j];
+            sfg_inidir[j] = sfg_seg->DirectionStart[j];
+            sfg_findir[j] = sfg_seg->DirectionEnd[j];
+          }
+          count++;
+        }
+      }
+      
+      // all angles and offsets calculated wrt longest sfgd segment
+      
+      float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
+      float det2_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(sfg_findir,det2_inidir))*180/M_PI;
+      float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
+      float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
+      float det2_d1 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_inipos);
+      float det2_d2 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_finpos);
+      output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
+      output().FillVectorVar(matched_sfg_subdet2_seg_angle, (float)det2_angle);
+      output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
+      output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
+      output().FillVectorVar(matched_sfg_subdet2_seg_d1, (float)det2_d1);
+      output().FillVectorVar(matched_sfg_subdet2_seg_d2, (float)det2_d2);
+
+      // Save to output
+      output().FillVectorVar(matched_momloss,before_mom - after_mom);
+      float eneloss = std::sqrt(std::pow(before_mom,2)+std::pow(105,2)) - std::sqrt(std::pow(after_mom,2)+std::pow(105,2));
+      output().FillVectorVar(matched_eneloss,eneloss);
+      output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
+      output().IncrementCounter(nmatched);
+      output().FillVectorVar(matched_subdet1_inip,before_mom);
+      output().IncrementCounter(nmatch_subdet1);
+      output().FillVectorVar(matched_subdet2_inip,after_mom);
+      output().IncrementCounter(nmatch_subdet2);
+      
+    }
+  }
+
+  // Global track reco infomration
+  if(box().MainTrack){
+
+    AnaTrack *track = static_cast<AnaTrack*>(box().MainTrack);
+
+    // Initial position
+    output().FillVectorVarFromArray(seletrk_inipos,track->PositionStart,3);
+
+    // Global momentum
+    output().FillVar(seletrk_inip,track->Momentum);
+
+    // Initial direction
+    output().FillVectorVarFromArray(seletrk_inidir,track->DirectionStart,3);
+
+    // Angle to the y-axis (the bigger, the less vertical)
+    float vertangle = std::atan(std::sqrt(std::pow((float)(track->DirectionStart[0]),2)+std::pow((float)(track->DirectionStart[0]),2))/((float)(track->DirectionStart[1])));
+    output().FillVar(seletrk_vertangle,vertangle);
+
+    // Final position
+    output().FillVectorVarFromArray(seletrk_finpos,track->PositionEnd,3);
+
+    int ntof = track->nTOFSegments;
+    output().FillVar(seletrk_ntofseg,(int)ntof);
+
+    if (ntof>0) {
+        for (int i=0; i < ntof; i++) {
+            AnaTOFParticle *tof_seg = static_cast<AnaTOFParticle*>(track->TOFSegments[i]);
+            if (!tof_seg) continue;
+           
+            float toftime = tof_seg->PositionStart[3];
+            int tofenum = tof_seg->Module;
+            if (i==0) {
+                output().FillVar(seletrk_tof_timeA,toftime);
+                output().FillVar(seletrk_tof_detenumA,tofenum);
+            }
+            if (i==1) {
+                output().FillVar(seletrk_tof_timeB,toftime);
+                output().FillVar(seletrk_tof_detenumB,tofenum);
+            }
+        }
+    }
+
+
+
+    // HAT segment positions
+    for(int i = 0; i < track->nHATSegments; i++){
+
+      AnaHATParticle *hat_seg = static_cast<AnaHATParticle*>(track->HATSegments[i]);
+
+      if(hat_seg->PositionStart[1] > 0){ // Top HAT
+        float ymin = hat_seg->PositionStart[1] < hat_seg->PositionEnd[1] ?
+                     hat_seg->PositionStart[1] : hat_seg->PositionEnd[1];
+        output().FillVar(seletrk_that_ymin,ymin);
+      }
+      else{ // Bottom HAT
+        float ymax = hat_seg->PositionStart[1] > hat_seg->PositionEnd[1] ?
+                     hat_seg->PositionStart[1] : hat_seg->PositionEnd[1];
+        output().FillVar(seletrk_bhat_ymax,ymax);
+      }
+
+    } // End of HAT segment loop
+
+    // HAT PID likelihood
+    // copied from stoppping cs
+    //float hat_pid_llh[4];
+    //if((box().StoppingTrack_HATDet == SubDetId::kTopHAT) || (box().StoppingTrack_HATDet == SubDetId::kBottomHAT)){
+    //  //UpgradeBaseReconUtils::GetHATPIDLikelihoods(box().MainTrack,hat_pid_llh,box().StoppingTrack_HATDet);
+    //}
+    //output().FillVectorVarFromArray(seletrk_hat_llh,hat_pid_llh,4);
+
+    // -------------------------------------------------------------
+
+    // SFG segment initial position
+    float sfg_inipos[3];
+    float sfg_finpos[3];
+    UpgradeBaseSelectionUtils::GetSubDetIniPos(box().MainTrack,SubDetId::kSFG,sfg_inipos);
+    output().FillVectorVarFromArray(seletrk_sfg_inipos,sfg_inipos,3);
+    AnaParticleB *det_seg = anaUtils::GetSegmentInDet(*box().MainTrack,SubDetId::kSFG);
+    if(box().MainTrack->GetIsFlipped()){
+      for(int i = 0; i < 3; i++) sfg_finpos[i] = det_seg->PositionStart[i];
+    }
+    else{
+      for(int i = 0; i < 3; i++) sfg_finpos[i] = det_seg->PositionEnd[i];
+    }
+    output().FillVectorVarFromArray(seletrk_sfg_finpos,sfg_finpos,3);
+
+    // SFG segment initial direction
+    float sfg_inidir[3];
+    UpgradeBaseSelectionUtils::GetSubDetIniDir(box().MainTrack,SubDetId::kSFG,sfg_inidir);
+    output().FillVectorVarFromArray(seletrk_sfginidir,sfg_inidir,3);
+
+    // Fill SFG hits and nodes and edep
+    FillSFGHitsAndNodes(box().MainTrack);
+
+    // Reco information for HATs
+    if(track->nHATSegments>0 && box().TopHATSegments.size() > 0) {
+      AnaHATParticle* that_seg = static_cast<AnaHATParticle*> (anaUtils::GetSegmentInDet(*track,SubDetId::kTopHAT));
+      if(that_seg) {
+        output().FillVar(seletrk_that_inip,(float)that_seg->Momentum);
+        output().FillVar(seletrk_that_nnode,(int)(that_seg->NClusters));
+        output().FillVectorVarFromArray(seletrk_that_inipos,that_seg->PositionStart,3);
+        output().FillVectorVarFromArray(seletrk_that_finpos,that_seg->PositionEnd,3);
+      }
+    }
+    if(track->nHATSegments>0 && box().BotHATSegments.size() > 0) {
+      AnaHATParticle* bhat_seg = static_cast<AnaHATParticle*> (anaUtils::GetSegmentInDet(*track,SubDetId::kBottomHAT));
+      if(bhat_seg) {
+        output().FillVar(seletrk_bhat_inip,(float)bhat_seg->Momentum);
+        output().FillVar(seletrk_bhat_nnode,(int)(bhat_seg->NClusters));
+        output().FillVectorVarFromArray(seletrk_bhat_inipos,bhat_seg->PositionStart,3);
+        output().FillVectorVarFromArray(seletrk_bhat_finpos,bhat_seg->PositionEnd,3);
+      }
+   }
+
+    // Reco information for TPC1
+    if(track->nTPCSegments>0) {
+      AnaTPCParticleB *tpc1_seg = static_cast<AnaTPCParticleB*>(anaUtils::GetSegmentInDet(*track,SubDetId::kTPC1));
+      if (tpc1_seg) {
+        output().FillVar(seletrk_tpc1_inip,(float)tpc1_seg->Momentum);
+        output().FillVar(seletrk_tpc1_nnode,(int)(tpc1_seg->NNodes));
+        output().FillVectorVarFromArray(seletrk_tpc1_inipos,tpc1_seg->PositionStart,3);
+        output().FillVectorVarFromArray(seletrk_tpc1_finpos,tpc1_seg->PositionEnd,3);
+      }
+    }
+
+  } // Selected candidate track
+
+  // Reco information for the sfg from track sgements
+  if(box().SFGtracks.size() > 0){
+
+    // Initialize counters
+    int n_sfgtpc_obj = 0;
+    int n_sfghat_obj = 0;
+    float edep_tot = 0;
+
+    // Loop over SFG objects
+    for(auto *track : box().SFGtracks){
+
+      // Whether it has TPC or HAT segment
+      if(track->nTPCSegments >= 1) n_sfgtpc_obj += 1;
+      if(track->nHATSegments >= 1) n_sfghat_obj += 1;
+
+      // Get SFG segment
+      AnaSFGParticle *sfg_seg = static_cast<AnaSFGParticle*>(track->SFGSegments[0]);
+
+      float sfg_tracklen = std::sqrt(std::pow(sfg_seg->PositionStart[0]-sfg_seg->PositionEnd[0],2)+std::pow(sfg_seg->PositionStart[1]-sfg_seg->PositionEnd[1],2)+std::pow(sfg_seg->PositionStart[2]-sfg_seg->PositionEnd[2],2));
+
+      output().FillVectorVar(seletrk_sfglen,(float)sfg_tracklen);
+
+      output().FillVectorVar(seletrk_sfgedep,(float)sfg_seg->EDeposit);
+
+      output().IncrementCounter(seletrk_nsfgseg);
+
+    } // End of track loop
+
+    // Number of reconstructed SFG tracks with TPC or HAT
+    output().FillVar(event_nsfgtpcobj,n_sfgtpc_obj);
+    output().FillVar(event_nsfghatobj,n_sfghat_obj);
+
+  }
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillSFGHitsAndNodes(AnaTrackB *track){
+//********************************************************************
+
+  if(track->nSFGSegments < 1) return;
+  if(track->nSFGSegments > 1) std::cout << "Warning: more than 1 detector sfg segment found." << std::endl;
+
+  // Get SFG segment
+  AnaSFGParticle *sfg_seg = static_cast<AnaSFGParticle*>(track->SFGSegments[0]);
+
+  // SFG segment length
+  output().FillVar(seletrk_sfglen_from_nodes,UpgradeBaseReconUtils::EstimateSFGSegLenWithNodes(sfg_seg));
+
+  // SFG segment edep
+  output().FillVar(seletrk_sfgedep_sum,sfg_seg->EDeposit);
+
+  // Fill SFG hit information
+  if (SaveSFGHits) {
+    for(auto *hit : sfg_seg->Hits){
+
+      // Position
+      output().FillMatrixVarFromArray(seletrk_sfghit_pos,hit->Position,3);
+
+      // Charge
+      output().FillVectorVar(seletrk_sfghit_charge,hit->Charge);
+
+      // Update counter
+      output().IncrementCounter(seletrk_nsfghit);
+
+    } // End of SFG hit loop
+  }
+
+  // Fill SFG node information
+  if (SaveSFGNodes) {
+    if (sfg_seg) {
+      // Get smoothed node energy vector
+      std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
+
+      for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
+
+        AnaNode *node = sfg_seg->Nodes[i];
+
+        if (!node) continue; 
+
+        output().FillVectorVar(seletrk_sfgnode_edepo,node->EDeposit);
+
+        // Position
+        output().FillMatrixVarFromArray(seletrk_sfgnode_pos,node->Position,3);
+
+        // Energy deposition
+        output().FillVectorVar(seletrk_sfgnode_edepo,node->EDeposit);
+        // Smoothed energy deposition
+        output().FillVectorVar(seletrk_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
+
+        // Update counter
+        output().IncrementCounter(seletrk_nsfgnode);
+
+      } // End of SFG node loop
+    }
+  }
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillMicroTreeTrue(){
+//********************************************************************
+
+  // true particle associated w main track
+  if (!box().MainTrack) return;
+  AnaTrueParticle* track = dynamic_cast<AnaTrueParticle*>(box().MainTrack->GetTrueParticle());
+
+  // instead select the particle corresponding to first matched track's det1 segment
+  /*
+  if (box().MatchCandSFG_Subdet1_Subdet2.size() < 1) return;
+  std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(box().MatchCandSFG_Subdet1_Subdet2[0]);
+  AnaTrackB *trackb = dynamic_cast<AnaTrackB*>(before_cand.get());
+  AnaTrueParticle* track = dynamic_cast<AnaTrueParticle*>(trackb->GetTrueParticle());
+  */
+
+  if (track) {
+
+      // PDG
+      output().FillVar(truetrk_pdg,(int)track->PDG);
+
+      // Momentum
+      output().FillVar(truetrk_inip,track->Momentum);
+
+      // Direction
+      output().FillVectorVarFromArray(truetrk_inidir,track->Direction,3);
+
+      // Position
+      output().FillVectorVarFromArray(truetrk_inipos,track->Position,3);
+      output().FillVectorVarFromArray(truetrk_finpos,track->PositionEnd,3);
+
+      // Contained in SFG?
+      if(anaUtils::InDetVolume(SubDetId::kSFG,track->PositionEnd)){
+        output().FillVar(truetrk_sfgstop,(int)1);
+      }
+      else output().FillVar(truetrk_sfgstop,(int)0);
+
+      // Check which detectors were crossed
+      int ndetcross = track->nDetCrossings;
+
+       output().FillVar(truetrk_crossing_sum,(int)ndetcross);
+
+      // count crossings of certain subdets
+      int cross_that = 0;
+      int cross_bhat = 0;
+      int cross_tpc = 0;
+      int cross_p0d = 0;
+      int cross_tof = 0;
+      int cross_sfg = 0;
+      int cross_det1 = 0;
+      int cross_det2 = 0;
+
+      // Check which detectors were crossed
+      for (int idet = 0; idet < ndetcross; idet++) {
+
+         AnaDetCrossingB* det = track->DetCrossings[idet];
+         if (!det) continue;
+         //if (!(det->InActive)) continue;
+         if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+
+         output().FillVectorVar(truetrk_crossing_all_detenums,(int) SubDetId::GetSubdetectorEnum(det->Detector));
+         output().IncrementCounter(truetrk_ndetcross);
+
+         float inipos[3];
+         float finpos[3];
+         float len = 0;
+         for (int i=0;i<3;i++) {
+             inipos[i] = det->EntrancePosition[i];
+             finpos[i] = det->ExitPosition[i];
+             len += std::pow(det->ExitPosition[i]-det->EntrancePosition[i],2);
+         }
+         len = std::sqrt(len);
+         float inip = std::sqrt(
+                 std::pow(det->EntranceMomentum[0],2)
+                 +std::pow(det->EntranceMomentum[1],2)
+                 +std::pow(det->EntranceMomentum[2],2));
+         float exip = std::sqrt(std::pow(det->ExitMomentum[0],2)
+                 +std::pow(det->ExitMomentum[1],2)
+                 +std::pow(det->ExitMomentum[2],2));
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTopHAT) && len > 200) {
+             cross_that++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kBottomHAT) && len > 200) {
+             cross_bhat++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTPC1) && len > 200) {
+             cross_tpc++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kP0D) && len > 200) {
+             cross_p0d++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTOF)) {
+             cross_tof++;
+         }
+
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kSFG)) {
+             output().FillVar(truetrk_crossing_sfg_inip, (float)inip);
+             output().FillVar(truetrk_crossing_det1_exip, (float)exip);
+             output().FillVar(truetrk_crossing_sfg_len,len);
+             output().FillVectorVarFromArray(truetrk_crossing_sfg_inipos,inipos,3);
+             output().FillVectorVarFromArray(truetrk_crossing_sfg_finpos,finpos,3);
+             cross_sfg++;
+
+             if(idet>0) {
+                 // get previous detector crossing (the one before sfgd)
+                 det = track->DetCrossings[idet-1];
+                 if (!det) continue;
+                 if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+                 inip = std::sqrt(
+                         std::pow(det->EntranceMomentum[0],2)
+                         +std::pow(det->EntranceMomentum[1],2)
+                         +std::pow(det->EntranceMomentum[2],2));
+                 exip = std::sqrt(std::pow(det->ExitMomentum[0],2)
+                         +std::pow(det->ExitMomentum[1],2)
+                         +std::pow(det->ExitMomentum[2],2));
+                 output().FillVar(truetrk_crossing_det1_inip, (float)inip);
+                 output().FillVar(truetrk_crossing_det1_exip, (float)exip);
+                 len = 0;
+                 for (int i=0;i<3;i++) {
+                     inipos[i] = det->EntrancePosition[i];
+                     finpos[i] = det->ExitPosition[i];
+                     len += std::pow(det->ExitPosition[i]-det->EntrancePosition[i],2);
+                 }
+                 len = std::sqrt(len);
+                 output().FillVar(truetrk_crossing_det1_len,len);
+                 output().FillVar(truetrk_crossing_det1_detenum,(int) SubDetId::GetSubdetectorEnum(det->Detector));
+                 output().FillVectorVarFromArray(truetrk_crossing_det1_inipos,inipos,3);
+                 output().FillVectorVarFromArray(truetrk_crossing_det1_finpos,finpos,3);
+                 cross_det1++;
+             }
+             if(idet<ndetcross-1) {
+                 // get next detector crossing (the one after sfgd)
+                 det = track->DetCrossings[idet+1];
+                 if (!det) continue;
+                 if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+                 inip = std::sqrt(
+                         std::pow(det->EntranceMomentum[0],2)
+                         +std::pow(det->EntranceMomentum[1],2)
+                         +std::pow(det->EntranceMomentum[2],2));
+                 exip = std::sqrt(
+                         std::pow(det->ExitMomentum[0],2)
+                         +std::pow(det->ExitMomentum[1],2)
+                         +std::pow(det->ExitMomentum[2],2));
+                 output().FillVar(truetrk_crossing_det2_inip, (float)inip);
+                 output().FillVar(truetrk_crossing_det2_exip, (float)exip);
+                 len = 0;
+                 for (int i=0;i<3;i++) {
+                     inipos[i] = det->EntrancePosition[i];
+                     finpos[i] = det->ExitPosition[i];
+                     len += std::pow(det->ExitPosition[i]-det->EntrancePosition[i],2);
+                 }
+
+                 len = std::sqrt(len);
+                 output().FillVar(truetrk_crossing_det2_len,len);
+                 output().FillVar(truetrk_crossing_det2_detenum,(int)SubDetId::GetSubdetectorEnum(det->Detector));
+                 output().FillVectorVarFromArray(truetrk_crossing_det2_inipos,inipos,3);
+                 output().FillVectorVarFromArray(truetrk_crossing_det2_finpos,finpos,3);
+                 cross_det2++;
+             }
+         }
+
+      }
+
+      output().FillVar(truetrk_crossing_det1,(int)cross_det1);
+      output().FillVar(truetrk_crossing_det2,(int)cross_det2);
+      output().FillVar(truetrk_crossing_sfg,(int)cross_sfg);
+      output().FillVar(truetrk_crossing_that,(int)cross_that);
+      output().FillVar(truetrk_crossing_bhat,(int)cross_bhat);
+      output().FillVar(truetrk_crossing_tpc,(int)cross_tpc);
+      output().FillVar(truetrk_crossing_tof,(int)cross_tof);
+      output().FillVar(truetrk_crossing_p0d,(int)cross_p0d);
+
+  }
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillToyVarsInMicroTrees(bool addBase){
+//********************************************************************
+
+  // FOR NOW DO NOTHING
+
+}
+
+//********************************************************************
+bool sfgCrossingControlSamples::CheckFillTruthTree(const AnaTrueVertex& vtx){
+//********************************************************************
+
+  // FOR NOW DO NOTHING
+  return false;
+
+}
+
+//********************************************************************
+void sfgCrossingControlSamples::FillTruthTree(const AnaTrueVertex& vtx){
+//********************************************************************
+
+  // Basic information by default
+  //baseUpgradeAnalysis::FillTruthTreeBase(vtx,SubDetId::kSFG,false);
+
+  if(vtx.nTrueParticles > 0) {
+
+      output().FillVar(true_ntracks,(int)vtx.nTrueParticles);
+
+      // Fill variables for the primary muon := highest momentum muon
+      float pmax = 0;
+      AnaTrueParticle* track; 
+
+      for(int i = 0; i<vtx.nTrueParticles; i++){
+
+        AnaTrueParticle *thistrack = static_cast<AnaTrueParticle*>(vtx.TrueParticles[i]);
+        if (thistrack->ParentID == 0 && thistrack->PDG == 13) {
+            track = thistrack;
+            pmax = thistrack->Momentum;
+        }
+      }
+
+      if (!track or pmax <= 0) return;
+      
+      // PDG
+      output().FillVar(truetrk_pdg,(int)track->PDG);
+
+      // Momentum
+      output().FillVar(truetrk_inip,(float)track->Momentum);
+      output().FillVectorVarFromArray(truetrk_inidir,track->Direction,3);
+
+      if(anaUtils::InDetVolume(SubDetId::kSFG,track->PositionEnd)){
+        output().FillVar(truetrk_sfgstop,(int)1);
+      }
+      else output().FillVar(truetrk_sfgstop,(int)0);
+
+      // Subdetectors
+      int ndetcross = track->nDetCrossings;
+      output().FillVar(truetrk_crossing_sum,(int)ndetcross);
+
+      int cross_sfg = 0;
+      int cross_that = 0;
+      int cross_bhat = 0;
+      int cross_tpc = 0;
+      int cross_tof = 0;
+      int cross_p0d = 0;
+      int cross_det1 = 0;
+      int cross_det2 = 0;
+
+      for (int idet = 0; idet < ndetcross; idet++) {
+
+         AnaDetCrossingB* det = track->DetCrossings[idet];
+
+         if (!det) continue;
+         // only allow det enums that correspond to single subdet
+         if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+         //if (!(det->InActive)) continue;
+
+         output().FillVectorVar(truetrk_crossing_all_detenums,(int) SubDetId::GetSubdetectorEnum(det->Detector));
+         output().IncrementCounter(truetrk_ndetcross);
+
+         float len = std::sqrt(std::pow(det->EntrancePosition[0]-det->ExitPosition[0],2)+std::pow(det->EntrancePosition[1]-det->ExitPosition[1],2)+std::pow(det->EntrancePosition[2]-det->ExitPosition[2],2));
+         float inip = std::sqrt(std::pow(det->EntranceMomentum[0],2)+std::pow(det->EntranceMomentum[1],2)+std::pow(det->EntranceMomentum[2],2));
+         float exip = std::sqrt(std::pow(det->ExitMomentum[0],2)+std::pow(det->ExitMomentum[1],2)+std::pow(det->ExitMomentum[2],2));
+
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTopHAT) && len > 200) {
+            cross_that++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kBottomHAT) && len > 200) {
+             cross_bhat++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTPC1) && len > 200) {
+             cross_tpc++;
+         }
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kP0D) && len > 200) {
+            cross_p0d++;
+         }
+
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kTOF)) {
+            cross_tof++;
+         }
+        //std::cout << "crossing subdet " << SubDetId::GetString(SubDetId::GetSubdetectorEnum(det->Detector)) << " with number of bits set to " << NumberOfSetBits(det->Detector-1) <<  std::endl;
+         
+         if(SubDetId::GetDetectorUsed((unsigned long)det->Detector, SubDetId::kSFG)) {
+             output().FillVar(truetrk_crossing_sfg_len, (float)len);
+             output().FillVar(truetrk_crossing_sfg_inip, (float)inip);
+             output().FillVar(truetrk_crossing_sfg_exip, (float)exip);
+             cross_sfg++;
+             
+             if (idet>0) {
+                 det = track->DetCrossings[idet-1];
+                 if (!det) continue;
+                 if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+                 len = std::sqrt(std::pow(det->EntrancePosition[0]-det->ExitPosition[0],2)+std::pow(det->EntrancePosition[1]-det->ExitPosition[1],2)+std::pow(det->EntrancePosition[2]-det->ExitPosition[2],2));
+                 inip = std::sqrt(std::pow(det->EntranceMomentum[0],2)+std::pow(det->EntranceMomentum[1],2)+std::pow(det->EntranceMomentum[2],2));
+                 exip = std::sqrt(std::pow(det->ExitMomentum[0],2)+std::pow(det->ExitMomentum[1],2)+std::pow(det->ExitMomentum[2],2));
+                 output().FillVar(truetrk_crossing_det1_len, (float)len);
+                 output().FillVar(truetrk_crossing_det1_detenum, (int)SubDetId::GetSubdetectorEnum(det->Detector));
+                 output().FillVar(truetrk_crossing_det1_inip, (float)inip);
+                 output().FillVar(truetrk_crossing_det1_exip, (float)exip);
+                 cross_det1++;
+             }
+             if (idet<ndetcross-1) {
+                 det = track->DetCrossings[idet+1];
+                 if (!det) continue;
+                 if (NumberOfSetBits(det->Detector-1)>28 || NumberOfSetBits(det->Detector-1)<0) continue;
+                 len = std::sqrt(std::pow(det->EntrancePosition[0]-det->ExitPosition[0],2)+std::pow(det->EntrancePosition[1]-det->ExitPosition[1],2)+std::pow(det->EntrancePosition[2]-det->ExitPosition[2],2));
+                 inip = std::sqrt(std::pow(det->EntranceMomentum[0],2)+std::pow(det->EntranceMomentum[1],2)+std::pow(det->EntranceMomentum[2],2));
+                 exip = std::sqrt(std::pow(det->ExitMomentum[0],2)+std::pow(det->ExitMomentum[1],2)+std::pow(det->ExitMomentum[2],2));
+                 output().FillVar(truetrk_crossing_det2_len, (float)len);
+                 output().FillVar(truetrk_crossing_det2_detenum, (int)SubDetId::GetSubdetectorEnum(det->Detector));
+                 //std::cout << SubDetId::GetSubdetectorEnum(det->Detector) << " " << det->EntrancePosition[0] << " " << det->EntrancePosition[1] << " " << det->EntrancePosition[2] << std::endl;
+                 //std::cout << SubDetId::GetSubdetectorEnum(det->Detector) << " " << det->Detector << " " << NumberOfSetBits(det->Detector)<< std::endl;
+                 output().FillVar(truetrk_crossing_det2_inip, (float)inip);
+                 output().FillVar(truetrk_crossing_det2_exip, (float)exip);
+                 cross_det2++;
+             }
+
+         }
+          
+      }
+
+      output().FillVar(truetrk_crossing_det1,(int)cross_det1);
+      output().FillVar(truetrk_crossing_det2,(int)cross_det2);
+      output().FillVar(truetrk_crossing_sfg,(int)cross_sfg);
+      output().FillVar(truetrk_crossing_that,(int)cross_that);
+      output().FillVar(truetrk_crossing_bhat,(int)cross_bhat);
+      output().FillVar(truetrk_crossing_tpc,(int)cross_tpc);
+      output().FillVar(truetrk_crossing_tof,(int)cross_tof);
+      output().FillVar(truetrk_crossing_p0d,(int)cross_p0d);
+
+   }
+
+}
