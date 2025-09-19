@@ -1,4 +1,4 @@
-#include "sfgCrossingControlSamples.hxx"
+#include "sfgCrossingAnalysis.hxx"
 #include "AnalysisLoop.hxx"
 
 int main(int argc, char *argv[]){
