@@ -151,6 +151,22 @@ namespace SFGCrossingSelectionSteps{
       SubDetId::SubDetEnum _detB;
   };
 
+  // Check if there are two active TOF planes in the event
+  class TwoTOFModulesActive: public StepBase{
+    public:
+      using StepBase::Apply;
+      bool Apply(AnaEventC& event, ToyBoxB& box) const;
+      StepBase* MakeClone(){return new TwoTOFModulesActive();}
+  };
+
+  // Check if the global track has two (matched) TOF segments
+  class GlobalTrackHasTwoTOFSegments: public StepBase{
+    public:
+      using StepBase::Apply;
+      bool Apply(AnaEventC& event, ToyBoxB& box) const;
+      StepBase* MakeClone(){return new GlobalTrackHasTwoTOFSegments();}
+  };
+
   // Timing cut: if time in subdetA before subdetB
   class CompareTOFTimeABeforeB: public StepBase{
     public:

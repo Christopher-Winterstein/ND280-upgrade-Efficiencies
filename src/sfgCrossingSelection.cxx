@@ -91,8 +91,6 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(0,3,StepBase::kCut,"Global track has at least one segment in topHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTopHAT),true);
   AddSplit(3,0,3);
   AddStep(0,3,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(0,3,0,StepBase::kCut,"TOF veto for left side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),false);
-  AddStep(0,3,0,StepBase::kCut,"TOF veto for right side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),false);
   AddStep(0,3,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
   AddStep(0,3,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
 
@@ -108,7 +106,6 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(1,0,StepBase::kCut,"Global track has at least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
   AddStep(1,0,StepBase::kCut,"Global track has at least one segment in botHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
   AddSplit(2,1,0);
-  AddStep(1,0,0,StepBase::kCut,"TOF segment in DS plane before bottom plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kDownstreamTOF,SubDetId::kBottomTOF),true);
   AddStep(1,0,0,StepBase::kCut,"TOF segment in DS plane after bottom plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kBottomTOF,SubDetId::kDownstreamTOF),true);
 
   AddStep(1,1,StepBase::kCut,"At least one segment in US-ECal",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kP0D),true);
@@ -129,8 +126,6 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(1,2,StepBase::kCut,"Global track has at least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
   AddSplit(3,1,2);
   AddStep(1,2,0,StepBase::kCut,"Track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(1,2,0,StepBase::kCut,"TOF veto for left side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kDownstreamTOF,SubDetId::kLeftTOF),false);
-  AddStep(1,2,0,StepBase::kCut,"TOF veto for right side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kDownstreamTOF,SubDetId::kRightTOF),false);
   AddStep(1,2,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
   AddStep(1,2,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
 
@@ -154,8 +149,6 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(2,1,StepBase::kCut,"Global track has at least one segment in US-ECal",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kP0D),true);
   AddSplit(3,2,1);
   AddStep(2,1,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(2,1,0,StepBase::kCut,"TOF veto for left side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kUpstreamTOF,SubDetId::kLeftTOF),false);
-  AddStep(2,1,0,StepBase::kCut,"TOF veto for right side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kUpstreamTOF,SubDetId::kRightTOF),false);
   AddStep(2,1,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
   AddStep(2,1,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
 
@@ -170,14 +163,13 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(3,StepBase::kCut,"Global track has at least one segment in bottomHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
   AddSplit(3,3);
   AddStep(3,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(3,0,StepBase::kCut,"TOF veto for left side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),false);
-  AddStep(3,0,StepBase::kCut,"TOF veto for right side",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),false);
 
   AddStep(3,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
   AddStep(3,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
 
   // would need identical functions for SubDetId::TOFDetEnum ... 
   // maybe add later if needed
+  // ADDED - USE IT
   //AddStep(4,StepBase::kCut,"At least one segment in leftTOF",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kLeftTOF),true);
   //AddStep(4,StepBase::kCut,"At least one segment in rightTOF",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kRightTOF),true);
   AddStep(4,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
