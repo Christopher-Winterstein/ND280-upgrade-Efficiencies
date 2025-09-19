@@ -4,14 +4,9 @@
 #define M_PI 3.141593
 #endif
 
-
 // --------------------------------
 // ---- Selection utils ----
 // --------------------------------
-// XXX to be moved to XXX
-// highlandUtils/src/UpgradeUtils/SFGCrossingSelectionUtils.cxx
-// OR
-// highlandUtils/src/UpgradeReconUtils/UpgradeBaseReconUtils.cxx
 
 // Helper: compute the Euclidean norm of a 3D vector.
 float magnitude(float vec[3]) {
@@ -185,8 +180,6 @@ bool SFGCrossingSelectionUtils::SubdetSegmentsAligned(AnaParticleB* p1, AnaParti
 // --------------------------------
 // ---- Selection steps ----
 // --------------------------------
-// XXX to be moved to XXX
-// highlandUtils/src/UpgradeUtils/SFGCrossingSelectionSteps.cxx
 
 //********************************************************************
 bool SFGCrossingSelectionSteps::FindMainTrkCut::Apply(AnaEventC& eventC, ToyBoxB& boxB) const{
@@ -244,8 +237,8 @@ bool SFGCrossingSelectionSteps::FindMainTrkCut::Apply(AnaEventC& eventC, ToyBoxB
           }
 
           /*
-          // alternative method based on longest track segment
-          // TODO add parameter to chose without recompiling
+          // alternative method based on longest track segment used by Haowei
+          // maybe add parameter to chose whcih method without recompiling
           float seg_length = (sfg_finpos[0] - sfg_inipos[0])*(sfg_finpos[0] - sfg_inipos[0])+(sfg_finpos[1] - sfg_inipos[1])*(sfg_finpos[1] - sfg_inipos[1])+(sfg_finpos[2] - sfg_inipos[2])*(sfg_finpos[2] - sfg_inipos[2]);
 
          if (seg_length >  max_seg_length) {
@@ -401,45 +394,6 @@ bool SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut::Apply(AnaEvent
 }
 
 //**************************************************
-bool SFGCrossingSelectionSteps::CompareTOFTimeABeforeB::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
-//**************************************************
-
-  AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
-  ToyBoxSFGCrossing *box = static_cast<ToyBoxSFGCrossing*>(&boxB);
-
-  bool timeAbeforeB = false;
-  float timeA = -999;
-  float timeB = -999;
-
-  // If there are no 2 TOF objects to compare, return false
-  if(box->MainTrack){
-
-    AnaTrack *track = static_cast<AnaTrack*>(box->MainTrack);
-
-    int ntof = track->nTOFSegments;
-
-    if (ntof<2) return false;
-    
-    AnaTOFParticle *tof_segA = static_cast<AnaTOFParticle*>(track->TOFSegments[0]);
-    AnaTOFParticle *tof_segB = static_cast<AnaTOFParticle*>(track->TOFSegments[1]);
-            
-    if (!tof_segA || !tof_segB) return false;
-
-    // check TOF subdets correspond to planes detA and detB
-    // if not tof_segA in detA return false, same for B
-    if (tof_segA->Module != _detA) return false; 
-    if (tof_segB->Module != _detB) return false; 
-           
-    timeA = tof_segA->PositionStart[3];
-    timeB = tof_segB->PositionStart[3];
-    //std::cout << "det A " << _detA << " has time A " << timeA << ", det B " << _detB << " has timeB "  << timeB << std::endl;
-  }
-
-  return timeA < timeB;
-
-}
-
-//**************************************************
 bool SFGCrossingSelectionSteps::FindDoubleAlignedSFGSegCut::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
 //**************************************************
 
@@ -476,6 +430,86 @@ bool SFGCrossingSelectionSteps::FindDoubleAlignedSFGSegCut::Apply(AnaEventC& eve
   }
 
   return double_matched;
+
+}
+
+
+//**************************************************
+bool SFGCrossingSelectionSteps::TwoTOFModulesActive::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+//**************************************************
+
+  // Cast the event into AnaEventB and the box into upgrade
+  AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
+  ToyBoxUpgrade*box = static_cast<ToyBoxUpgrade*>(&boxB);
+
+  // loop over all tracks with TOF
+  if (box->TOFtracks.size() < 0) return false;
+
+  for (auto toftrack : box->TOFtracks) {
+    AnaTrackB *track = static_cast<AnaTrackB*>(toftrack);
+    int ntof = track->nTOFSegments;
+
+    if (ntof>1) return true;
+
+  }
+
+  return false;
+
+}
+
+//**************************************************
+bool SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+//**************************************************
+
+  // Cast the box into ToyBoxUpgrade to ensure TOF exists
+  ToyBoxUpgrade *box = static_cast<ToyBoxUpgrade*>(&boxB);
+
+  // Require a main track
+  AnaTrack *track = static_cast<AnaTrack*>(box->MainTrack);
+  if (!track) return false;
+    
+  // Check if more than one TOF segment (no more than two should be possible on a single track)
+  int ntof = track->nTOFSegments;
+  return ntof > 1;
+
+}
+
+//**************************************************
+bool SFGCrossingSelectionSteps::CompareTOFTimeABeforeB::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+//**************************************************
+
+  AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
+  ToyBoxSFGCrossing *box = static_cast<ToyBoxSFGCrossing*>(&boxB);
+
+  bool timeAbeforeB = false;
+  float timeA = -999;
+  float timeB = -999;
+
+  // If there are no 2 TOF objects to compare, return false
+  if(box->MainTrack){
+
+    AnaTrack *track = static_cast<AnaTrack*>(box->MainTrack);
+
+    int ntof = track->nTOFSegments;
+
+    if (ntof<2) return false;
+    
+    AnaTOFParticle *tof_segA = static_cast<AnaTOFParticle*>(track->TOFSegments[0]);
+    AnaTOFParticle *tof_segB = static_cast<AnaTOFParticle*>(track->TOFSegments[1]);
+            
+    if (!tof_segA || !tof_segB) return false;
+
+    // check TOF subdets correspond to planes detA and detB
+    // if not tof_segA in detA return false, same for B
+    if (tof_segA->Module != _detA) return false; 
+    if (tof_segB->Module != _detB) return false; 
+           
+    timeA = tof_segA->PositionStart[3];
+    timeB = tof_segB->PositionStart[3];
+    //std::cout << "det A " << _detA << " has time A " << timeA << ", det B " << _detB << " has timeB "  << timeB << std::endl;
+  }
+
+  return timeA < timeB;
 
 }
 
