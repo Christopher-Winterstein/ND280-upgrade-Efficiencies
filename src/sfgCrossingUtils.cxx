@@ -475,7 +475,48 @@ bool SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments::Apply(AnaEventC& e
 }
 
 //**************************************************
-bool SFGCrossingSelectionSteps::CompareTOFTimeABeforeB::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+//**************************************************
+
+  AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
+  ToyBoxSFGCrossing *box = static_cast<ToyBoxSFGCrossing*>(&boxB);
+
+  // If there are no 2 TOF objects to compare, return false
+  if(box->MainTrack){
+
+    AnaTrack *track = static_cast<AnaTrack*>(box->MainTrack);
+
+    int ntof = track->nTOFSegments;
+
+    if (ntof<2) return false;
+    
+    AnaTOFParticle *tof_segA = static_cast<AnaTOFParticle*>(track->TOFSegments[0]);
+    AnaTOFParticle *tof_segB = static_cast<AnaTOFParticle*>(track->TOFSegments[1]);
+            
+    if (!tof_segA || !tof_segB) return false;
+
+    float posA = tof_segA->PositionStart[0];
+    float posB = tof_segB->PositionStart[0];
+    float timeA = tof_segA->PositionStart[3];
+    float timeB = tof_segB->PositionStart[3];
+
+    // Determine which hit has lower x
+    if (posA < posB) {
+        // if pos of A before B, then track is along pos if also the time of A is before B
+        return timeA < timeB;  
+    } else {
+        // reverse case
+        return timeB < timeA;
+    }
+
+  }
+
+  return false;
+
+}
+
+//**************************************************
+bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosY::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
 //**************************************************
 
   AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
@@ -499,17 +540,68 @@ bool SFGCrossingSelectionSteps::CompareTOFTimeABeforeB::Apply(AnaEventC& eventC,
             
     if (!tof_segA || !tof_segB) return false;
 
-    // check TOF subdets correspond to planes detA and detB
-    // if not tof_segA in detA return false, same for B
-    if (tof_segA->Module != _detA) return false; 
-    if (tof_segB->Module != _detB) return false; 
-           
-    timeA = tof_segA->PositionStart[3];
-    timeB = tof_segB->PositionStart[3];
-    //std::cout << "det A " << _detA << " has time A " << timeA << ", det B " << _detB << " has timeB "  << timeB << std::endl;
+    float posA = tof_segA->PositionStart[1];
+    float posB = tof_segB->PositionStart[1];
+    float timeA = tof_segA->PositionStart[3];
+    float timeB = tof_segB->PositionStart[3];
+
+    // Determine which hit has lower y
+    if (posA < posB) {
+        // if pos of A before B, then track is along pos if also the time of A is before B
+        return timeA < timeB;  
+    } else {
+        // reverse case
+        return timeB < timeA;
+    }
+
   }
 
-  return timeA < timeB;
+  return false;
+
+}
+
+//**************************************************
+bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ::Apply(AnaEventC& eventC, ToyBoxB& boxB) const {
+//**************************************************
+
+  AnaEventB *eventB = static_cast<AnaEventB*>(&eventC);
+  ToyBoxSFGCrossing *box = static_cast<ToyBoxSFGCrossing*>(&boxB);
+
+  bool timeAbeforeB = false;
+  float timeA = -999;
+  float timeB = -999;
+
+  // If there are no 2 TOF objects to compare, return false
+  if(box->MainTrack){
+
+    AnaTrack *track = static_cast<AnaTrack*>(box->MainTrack);
+
+    int ntof = track->nTOFSegments;
+
+    if (ntof<2) return false;
+    
+    AnaTOFParticle *tof_segA = static_cast<AnaTOFParticle*>(track->TOFSegments[0]);
+    AnaTOFParticle *tof_segB = static_cast<AnaTOFParticle*>(track->TOFSegments[1]);
+            
+    if (!tof_segA || !tof_segB) return false;
+
+    float posA = tof_segA->PositionStart[2];
+    float posB = tof_segB->PositionStart[2];
+    float timeA = tof_segA->PositionStart[3];
+    float timeB = tof_segB->PositionStart[3];
+
+    // Determine which hit has lower z
+    if (posA < posB) {
+        // if pos of A before B, then track is along pos if also the time of A is before B
+        return timeA < timeB;  
+    } else {
+        // reverse case
+        return timeB < timeA;
+    }
+
+  }
+
+  return false;
 
 }
 

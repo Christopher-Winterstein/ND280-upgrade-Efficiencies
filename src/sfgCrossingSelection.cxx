@@ -57,9 +57,14 @@ void sfgCrossingSelection::DefineSteps(){
   //    Finally, check those segments are also present in the global track
   AddStep(0,0,StepBase::kCut,"Global track has at least one segment in topHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTopHAT),true);
   AddStep(0,0,StepBase::kCut,"Global track has least one segment in bottomHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
+  // tof segment found
+  AddStep(0,0,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(0,0,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
+  // sense from times on tof segments on global track
   AddSplit(2,0,0);
-  AddStep(0,0,0,StepBase::kCut,"TOF segment in top plane before upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kBottomTOF),true);
-  AddStep(0,0,1,StepBase::kCut,"TOF segment in top plane after upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kBottomTOF,SubDetId::kTopTOF),true);
+  AddStep(0,0,0,StepBase::kCut,"Global track TOF indicates negative y dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosY(),false);
+  AddStep(0,0,1,StepBase::kCut,"Global track TOF indicates positive y dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosY(),true);
 
   AddStep(0,1,StepBase::kCut,"At least one segment in TPC1",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kTPC1),true);
   AddStep(0,1,StepBase::kCut,"Segment in topHAT algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kTopHAT,true),true);
@@ -69,9 +74,13 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(0,1,StepBase::kCut,"TPC1 segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kTPC1),true);
   AddStep(0,1,StepBase::kCut,"Global track has at least one segment in topHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTopHAT),true);
   AddStep(0,1,StepBase::kCut,"Global track has least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
+  // tof segment found
+  AddStep(0,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(0,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(2,0,1);
-  AddStep(0,1,0,StepBase::kCut,"TOF segment in top plane before upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kDownstreamTOF),true);
-  AddStep(0,1,1,StepBase::kCut,"TOF segment in top plane after upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kDownstreamTOF,SubDetId::kTopTOF),true);
+  AddStep(0,1,0,StepBase::kCut,"Global track TOF indicates backward z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),false);
+  AddStep(0,1,1,StepBase::kCut,"Global track TOF indicates forward z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),true);
 
   AddStep(0,2,StepBase::kCut,"At least one segment in US-ECal",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kP0D),true);
   AddStep(0,2,StepBase::kCut,"Segment in topHAT algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kTopHAT,true),true);
@@ -80,9 +89,13 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(0,2,StepBase::kCut,"TopHAT segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kTopHAT),true);
   AddStep(0,2,StepBase::kCut,"Global track has at least one segment in topHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTopHAT),true);
   AddStep(0,2,StepBase::kCut,"Global track has least one segment in US-ECal",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kP0D),true);
+  // tof segment found
+  AddStep(0,2,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(0,2,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(2,0,2);
-  AddStep(0,2,0,StepBase::kCut,"TOF segment in top plane before upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kUpstreamTOF),true);
-  AddStep(0,2,1,StepBase::kCut,"TOF segment in top plane after upstream plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kUpstreamTOF,SubDetId::kTopTOF),true);
+  AddStep(0,2,0,StepBase::kCut,"Global track TOF indicates forward z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),true);
+  AddStep(0,2,1,StepBase::kCut,"Global track TOF indicates backward z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),false);
 
   AddStep(0,3,StepBase::kCut,"Segment in topHAT algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kTopHAT,true),true);
   AddStep(0,3,StepBase::kCut,"No matched segment in bottomHAT",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kBottomHAT),true);
@@ -91,8 +104,16 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(0,3,StepBase::kCut,"Global track has at least one segment in topHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTopHAT),true);
   AddSplit(3,0,3);
   AddStep(0,3,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(0,3,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
-  AddStep(0,3,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
+  // tof segment found
+  AddStep(0,3,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(0,3,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
+  AddStep(0,3,1,StepBase::kCut,"Global track TOF indicates positive x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),true);
+  // tof segment found
+  AddStep(0,3,2,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(0,3,2,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
+  AddStep(0,3,2,StepBase::kCut,"Global track TOF indicates negative x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),false);
 
   // B) samples with muon entering from the vertical TPC
   AddStep(1,StepBase::kCut,"At least one segment in TPC1",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kTPC1),true);
@@ -105,8 +126,14 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(1,0,StepBase::kCut,"BotHAT segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kBottomHAT),true);
   AddStep(1,0,StepBase::kCut,"Global track has at least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
   AddStep(1,0,StepBase::kCut,"Global track has at least one segment in botHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
+  // tof segment found
+  AddStep(1,0,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(1,0,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(2,1,0);
-  AddStep(1,0,0,StepBase::kCut,"TOF segment in DS plane after bottom plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kBottomTOF,SubDetId::kDownstreamTOF),true);
+  AddStep(1,0,0,StepBase::kCut,"Global track TOF indicates negative z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),false);
+  AddStep(1,0,1,StepBase::kCut,"Global track TOF indicates positive z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),true);
+
 
   AddStep(1,1,StepBase::kCut,"At least one segment in US-ECal",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kP0D),true);
   AddStep(1,1,StepBase::kCut,"Segment in TPC1 algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kTPC1,true),true);
@@ -115,19 +142,28 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(1,1,StepBase::kCut,"TPC1 segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kTPC1),true);
   AddStep(1,1,StepBase::kCut,"Global track has at least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
   AddStep(1,1,StepBase::kCut,"Global track has least one segment in US-ECal",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kP0D),true);
+  // tof segment found
+  AddStep(1,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(1,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(2,1,1);
-  AddStep(1,1,0,StepBase::kCut,"TOF segment in DS plane before US plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kDownstreamTOF,SubDetId::kUpstreamTOF),true);
-  AddStep(1,1,1,StepBase::kCut,"TOF segment in DS plane after US plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kUpstreamTOF,SubDetId::kDownstreamTOF),true);
+  AddStep(1,1,0,StepBase::kCut,"Global track TOF indicates negative z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),false);
+  AddStep(1,1,1,StepBase::kCut,"Global track TOF indicates positive z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),true);
+
 
   AddStep(1,2,StepBase::kCut,"Segment in TPC1 algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kTPC1,true),true);
   AddStep(1,2,StepBase::kCut,"No segment in botHAT algned with SFG",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kBottomHAT),true);
   AddStep(1,2,StepBase::kCut,"No segment in topHAT algned with SFG",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kTopHAT),true);
   AddStep(1,2,StepBase::kCut,"TPC1 segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kTPC1),true);
   AddStep(1,2,StepBase::kCut,"Global track has at least one segment in TPC1",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kTPC1),true);
+  // tof segment found
+  AddStep(1,2,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(1,2,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(3,1,2);
   AddStep(1,2,0,StepBase::kCut,"Track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(1,2,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
-  AddStep(1,2,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
+  AddStep(1,2,1,StepBase::kCut,"Global track TOF indicates positive x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),true);
+  AddStep(1,2,2,StepBase::kCut,"Global track TOF indicates negative x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),false);
 
   // C) samples with muon entering from the US ECal
   AddStep(2,StepBase::kCut,"At least one segment in US-ECal",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kP0D),true);
@@ -138,19 +174,27 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(2,0,StepBase::kCut,"BotHAT segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kBottomHAT),true);
   AddStep(2,0,StepBase::kCut,"Global track has at least one segment in US-ECal",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kP0D),true);
   AddStep(2,0,StepBase::kCut,"Global track has least one segment in bottomHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
+  // tof segment found
+  AddStep(2,0,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(2,0,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(2,2,0);
-  AddStep(2,0,0,StepBase::kCut,"TOF segment in US plane before bottom plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kUpstreamTOF,SubDetId::kBottomTOF),true);
-  AddStep(2,0,1,StepBase::kCut,"TOF segment in US plane after bottom plane",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kBottomTOF,SubDetId::kUpstreamTOF),true);
+  AddStep(2,0,0,StepBase::kCut,"Global track TOF indicates positive z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),true);
+  AddStep(2,0,1,StepBase::kCut,"Global track TOF indicates negative z dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ(),false);
 
   AddStep(2,1,StepBase::kCut,"Segment in US-ECal algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kP0D,true),true);
   AddStep(2,1,StepBase::kCut,"No matched segment in bottomHAT",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kBottomHAT),true);
   AddStep(2,1,StepBase::kCut,"No matched segment for SFG-TPC",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kTPC1),true);
   AddStep(2,1,StepBase::kCut,"No matched segment for SFG-topHAT",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kTopHAT),true);
   AddStep(2,1,StepBase::kCut,"Global track has at least one segment in US-ECal",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kP0D),true);
+  // tof segment found
+  AddStep(2,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(2,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
   AddSplit(3,2,1);
   AddStep(2,1,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
-  AddStep(2,1,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
-  AddStep(2,1,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
+  AddStep(2,1,1,StepBase::kCut,"Global track TOF indicates positive x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),true);
+  AddStep(2,1,2,StepBase::kCut,"Global track TOF indicates negative x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),false);
 
   // D) sanity check branch for entering from bottom hat and stopping
   // NOTE: all stopping branches are just for checks of events that should be through-going
@@ -163,17 +207,22 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(3,StepBase::kCut,"Global track has at least one segment in bottomHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT),true);
   AddSplit(3,3);
   AddStep(3,0,StepBase::kCut,"Global track stopping in SFGD FV",new SFGCrossingSelectionSteps::TrackStoppingInSFGFVCut(),true);
+  AddStep(3,1,StepBase::kCut,"Global track TOF indicates positive x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),true);
+  AddStep(3,2,StepBase::kCut,"Global track TOF indicates negative x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),false);
 
-  AddStep(3,1,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
-  AddStep(3,2,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
+  // tof segment found
+  AddStep(3,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(3,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
 
-  // would need identical functions for SubDetId::TOFDetEnum ... 
-  // maybe add later if needed
-  // ADDED - USE IT
-  //AddStep(4,StepBase::kCut,"At least one segment in leftTOF",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kLeftTOF),true);
-  //AddStep(4,StepBase::kCut,"At least one segment in rightTOF",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kRightTOF),true);
-  AddStep(4,StepBase::kCut,"Global track has segment in left TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kLeftTOF),true);
-  AddStep(5,StepBase::kCut,"Global track has segment in right TOF",new SFGCrossingSelectionSteps::CompareTOFTimeABeforeB(SubDetId::kTopTOF,SubDetId::kRightTOF),true);
+  // Left right and right left tracks
+  // tof segment found
+  AddStep(4,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive(),true);
+  // tof segment on global track
+  AddStep(4,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments(),true);
+  AddSplit(2,4);
+  AddStep(4,0,StepBase::kCut,"Global track TOF indicates positive x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),true);
+  AddStep(4,1,StepBase::kCut,"Global track TOF indicates negative x dir",new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX(),false);
 
 
   //// ---------------------------------------------------------------------------
@@ -206,8 +255,8 @@ void sfgCrossingSelection::DefineSteps(){
   SetBranchAlias(22,"bHAT-SFG-rightTOF through",3,2); 
   SetBranchAlias(23,"bHAT-SFG stop",3,0);
 
-  SetBranchAlias(24,"leftTOF-SFG-rightTOF through",4);
-  SetBranchAlias(25,"rightTOF-SFG-leftTOF through",5);
+  SetBranchAlias(24,"leftTOF-SFG-rightTOF through",4,0);
+  SetBranchAlias(25,"rightTOF-SFG-leftTOF through",4,1);
 }
 
 

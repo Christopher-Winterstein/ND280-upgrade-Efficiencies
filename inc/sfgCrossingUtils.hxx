@@ -167,20 +167,33 @@ namespace SFGCrossingSelectionSteps{
       StepBase* MakeClone(){return new GlobalTrackHasTwoTOFSegments();}
   };
 
-  // Timing cut: if time in subdetA before subdetB
-  class CompareTOFTimeABeforeB: public StepBase{
+  // Timing cut: is the track direction (from TOF hits) in positive x
+  // (ie. hit with lower x has time stamp earlier than hit with higher x)
+  class TrackDirectionFromTOFAlongPosX: public StepBase{
     public:
-      CompareTOFTimeABeforeB(SubDetId::TOFDetEnum detA, SubDetId::TOFDetEnum detB){
-        _detA = detA;
-        _detB = detB;
-        assert(detA != SubDetId::kInvalid && detB != SubDetId::kInvalid);
-      };
       using StepBase::Apply;
       bool Apply(AnaEventC& event, ToyBoxB& box) const;
-      StepBase* MakeClone(){return new CompareTOFTimeABeforeB(_detA, _detB);}
-    private:
-      SubDetId::TOFDetEnum _detA;
-      SubDetId::TOFDetEnum _detB;
+      StepBase* MakeClone(){return new TrackDirectionFromTOFAlongPosX();}
+  };
+
+  // Timing cut: is the track direction (from TOF hits) in positive y
+  // (ie. hit with lower y has time stamp earlier than hit with higher y,
+  // in other words, it is a vertically downward going track)
+  class TrackDirectionFromTOFAlongPosY: public StepBase{
+    public:
+      using StepBase::Apply;
+      bool Apply(AnaEventC& event, ToyBoxB& box) const;
+      StepBase* MakeClone(){return new TrackDirectionFromTOFAlongPosY();}
+  };
+
+  // Timing cut: is the track direction (from TOF hits) in positive z
+  // (ie. hit with lower z has time stamp earlier than hit with higher z,
+  // in other words, track goes from downstream to upstram)
+  class TrackDirectionFromTOFAlongPosZ: public StepBase{
+    public:
+      using StepBase::Apply;
+      bool Apply(AnaEventC& event, ToyBoxB& box) const;
+      StepBase* MakeClone(){return new TrackDirectionFromTOFAlongPosZ();}
   };
 
   class HATorTPCSegQualityCut: public StepBase{
