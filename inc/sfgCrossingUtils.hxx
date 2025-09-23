@@ -28,7 +28,7 @@ const int MAXNPARTICLES = 1000;
 
 namespace SFGCrossingSelectionUtils{
     // method to check alignment of individual segments
-    bool SubdetSegmentsAligned(AnaParticleB* first_particle, AnaParticleB* second_particle);
+    bool SubdetSegmentsAligned(AnaParticleB* first_particle, AnaParticleB* second_particle, float alpha_max, float dist_max);
     bool checkPositionAlignment(float pos1Start[3], float pos1End[3],
                             float pos2Start[3], float pos2End[3],
                             float positionTolerance);

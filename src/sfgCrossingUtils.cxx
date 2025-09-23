@@ -150,28 +150,24 @@ bool SFGCrossingSelectionUtils::checkPositionAlignment(float pos1Start[3], float
 }
 
 //**************************************************
-bool SFGCrossingSelectionUtils::SubdetSegmentsAligned(AnaParticleB* p1, AnaParticleB* p2) {
+bool SFGCrossingSelectionUtils::SubdetSegmentsAligned(AnaParticleB* p1, AnaParticleB* p2, float angle_max, float dist_max) {
 //**************************************************
 
     // check if the second particle has start or end direction within a 
-    // certain angle alpha from the first segment direction (start or end)
-    // and if the start or end position are within that cone from the first
-    // particles start or end positions
-
-    float alpha = 20; //degrees
-    float dist = 200; // mm  - allow start/end point pos deviation from the line along the first seg
+    // certain angle alpha_max (degrees)  from the first segment direction (start or end)
+    // and if the start or end position have a maximal orthogonal offset of dist_max (mm)
 
     // no kink > alpha at possible connection points
     bool directionAligned =
-         checkDirectionAlignment(p1->DirectionStart, p2->DirectionStart, alpha) ||
-         checkDirectionAlignment(p1->DirectionStart, p2->DirectionEnd,   alpha) ||
-         checkDirectionAlignment(p1->DirectionEnd,   p2->DirectionStart, alpha) ||
-         checkDirectionAlignment(p1->DirectionEnd,   p2->DirectionEnd,   alpha);
+         checkDirectionAlignment(p1->DirectionStart, p2->DirectionStart, angle_max) ||
+         checkDirectionAlignment(p1->DirectionStart, p2->DirectionEnd,   angle_max) ||
+         checkDirectionAlignment(p1->DirectionEnd,   p2->DirectionStart, angle_max) ||
+         checkDirectionAlignment(p1->DirectionEnd,   p2->DirectionEnd,   angle_max);
 
     // both are roughly on a line
     bool positionAligned = checkPositionAlignment(p1->PositionStart, p1->PositionEnd,
                                                   p2->PositionStart, p2->PositionEnd,
-                                                  dist);
+                                                  dist_max);
 
     return positionAligned && directionAligned;
 
@@ -313,7 +309,7 @@ bool SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut::Apply(AnaEventC&
           
           // push back all matched sfg segments to a vector
           for (int n=0; n<nsfg; n++) {
-              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfgParticles[n], particle)) {
+              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfgParticles[n], particle,20,200)) {
                   no_matched_found = false;
                   AnaParticleMomB* sfg_mom_particle = dynamic_cast<AnaParticleMomB*>(sfgParticles[n]);
               }
@@ -361,7 +357,7 @@ bool SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut::Apply(AnaEvent
 
           // push back all matched sfg segments to a vector
           for (int n=0; n<nsfg; n++) {
-              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfgParticles[n], particle)) {
+              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfgParticles[n], particle,20,200)) {
                   matched = true;
                   if (!_savetobox)
                       break;
@@ -418,7 +414,7 @@ bool SFGCrossingSelectionSteps::FindDoubleAlignedSFGSegCut::Apply(AnaEventC& eve
               // sfg list ordered by length - first should have best dir prec
               std::shared_ptr<AnaParticleMomB> sfg_cand = sfg_cands[0]; 
               std::shared_ptr<AnaParticleMomB> other_cand = std::get<1>(candidates[n]);
-              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(other_cand.get(), particle) || SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfg_cand.get(), particle)) {
+              if (SFGCrossingSelectionUtils::SubdetSegmentsAligned(other_cand.get(), particle,20,200) || SFGCrossingSelectionUtils::SubdetSegmentsAligned(sfg_cand.get(), particle,20,200)) {
                   double_matched = true;
                   AnaParticleMomB* mom_particle = dynamic_cast<AnaParticleMomB*>(particle);
                   if (!mom_particle) continue;
