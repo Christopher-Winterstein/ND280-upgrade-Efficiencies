@@ -1063,8 +1063,7 @@ void sfgCrossingControlSamples::FillToyVarsInMicroTrees(bool addBase){
 bool sfgCrossingControlSamples::CheckFillTruthTree(const AnaTrueVertex& vtx){
 //********************************************************************
 
-  // FOR NOW DO NOTHING
-  return false;
+  return true;
 
 }
 
@@ -1073,7 +1072,7 @@ void sfgCrossingControlSamples::FillTruthTree(const AnaTrueVertex& vtx){
 //********************************************************************
 
   // Basic information by default
-  //baseUpgradeAnalysis::FillTruthTreeBase(vtx,SubDetId::kSFG,false);
+  baseUpgradeAnalysis::FillTruthTreeBase(vtx,SubDetId::kSFG,false);
 
   if(vtx.nTrueParticles > 0) {
 
