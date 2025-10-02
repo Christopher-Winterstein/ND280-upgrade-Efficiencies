@@ -502,7 +502,7 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX::Apply(AnaEventC&
         return timeA < timeB;  
     } else {
         // reverse case
-        return timeB < timeA;
+        return timeB > timeA;
     }
 
   }
@@ -547,7 +547,7 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosY::Apply(AnaEventC&
         return timeA < timeB;  
     } else {
         // reverse case
-        return timeB < timeA;
+        return timeB > timeA;
     }
 
   }
@@ -592,7 +592,7 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ::Apply(AnaEventC&
         return timeA < timeB;  
     } else {
         // reverse case
-        return timeB < timeA;
+        return timeB > timeA;
     }
 
   }
