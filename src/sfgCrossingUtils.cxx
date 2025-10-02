@@ -496,6 +496,10 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX::Apply(AnaEventC&
     float timeA = tof_segA->PositionStart[3];
     float timeB = tof_segB->PositionStart[3];
 
+    // default behaviour if they are identical: return false
+    if (posA == posB) return false;
+    if (timeA == timeB) return false;
+
     // Determine which hit has lower x
     if (posA < posB) {
         // if pos of A before B, then track is along pos if also the time of A is before B
@@ -541,6 +545,10 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosY::Apply(AnaEventC&
     float timeA = tof_segA->PositionStart[3];
     float timeB = tof_segB->PositionStart[3];
 
+    // default behaviour if they are identical: return false
+    if (posA == posB) return false;
+    if (timeA == timeB) return false;
+
     // Determine which hit has lower y
     if (posA < posB) {
         // if pos of A before B, then track is along pos if also the time of A is before B
@@ -585,6 +593,10 @@ bool SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosZ::Apply(AnaEventC&
     float posB = tof_segB->PositionStart[2];
     float timeA = tof_segA->PositionStart[3];
     float timeB = tof_segB->PositionStart[3];
+
+    // default behaviour if they are identical: return false
+    if (posA == posB) return false;
+    if (timeA == timeB) return false;
 
     // Determine which hit has lower z
     if (posA < posB) {
