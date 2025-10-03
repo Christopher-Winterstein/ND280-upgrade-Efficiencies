@@ -682,8 +682,9 @@ bool SFGCrossingSelectionSteps::HATorTPCSegQualityCut::Apply(AnaEventC& eventC, 
 
   if (!box) return false;
 
-  // TODO also check if it is the same underlying particle
-  // this only works if it is a single track event
+  // tracks are filled to the toy box if they pass UpgradeBaseSelectionUtils::HATTrackQualityCheck
+  // (same for TPC)
+  // so the existence of objects implies at least one passed the quality check
   if (_det == SubDetId::kTopHAT)
      return box->TopHATSegments.size()>0;
   else if (_det == SubDetId::kBottomHAT)
