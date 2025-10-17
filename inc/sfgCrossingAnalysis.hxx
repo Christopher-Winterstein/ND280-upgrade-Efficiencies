@@ -214,6 +214,7 @@ private:
   void FillSFGHitsAndNodes(AnaTrackB *track);
   bool SaveSFGHits;
   bool SaveSFGNodes;
+  bool SaveAligned;
 
 };
 

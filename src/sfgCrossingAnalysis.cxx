@@ -44,6 +44,7 @@ bool sfgCrossingControlSamples::Initialize(){
   // Whether to save SFG hits or nodes
   SaveSFGHits = (bool)ND::params().GetParameterI("sfgCrossingControlSamples.SaveSFGHits");
   SaveSFGNodes = (bool)ND::params().GetParameterI("sfgCrossingControlSamples.SaveSFGNodes");
+  SaveAligned = (bool)ND::params().GetParameterI("sfgCrossingControlSamples.SaveManuallyAlignedObjs");
 
   return true;
 
@@ -219,36 +220,38 @@ void sfgCrossingControlSamples::DefineMicroTrees(bool addBase){
   // (Recon information -- individual subdetector segments)
 
   // manually matched segments
-  // one entry per matched group of subdet segments
-  AddVarVF(output(),matched_sfg_edep_sum,"matched_sfg_edep_sum",nmatched);
-  AddVarVF(output(),matched_momloss,"matched_momloss",nmatched);
-  AddVarVF(output(),matched_eneloss,"matched_eneloss",nmatched);
-  AddVarVF(output(),matched_subdet1_inip,"matched_subdet1_inip",nmatch_subdet1);
-  AddVarVF(output(),matched_subdet2_inip,"matched_subdet2_inip",nmatch_subdet2);
-  AddVarMF(output(),matched_subdet1_inipos,"matched_subdet1_inipos",nmatch_subdet1,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_subdet2_inipos,"matched_subdet2_inipos",nmatch_subdet1,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_subdet1_finpos,"matched_subdet1_finpos",nmatch_subdet1,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_subdet2_finpos,"matched_subdet2_finpos",nmatch_subdet1,-MAXSFGSEG,3);
-   
-  // angles and orthogonal distances between segments
-  // TODO update and do only d1 for closest start/end points
-  // once track sense is reliable
-  AddVarVF(output(),matched_sfg_subdet1_seg_d1,"matched_sfg_subdet1_seg_d1",nmatch_subdet1);
-  AddVarVF(output(),matched_sfg_subdet1_seg_d2,"matched_sfg_subdet1_seg_d2",nmatch_subdet1);
-  AddVarVF(output(),matched_sfg_subdet1_seg_angle,"matched_sfg_subdet1_seg_angle",nmatch_subdet1);
-  AddVarVF(output(),matched_sfg_subdet2_seg_d1,"matched_sfg_subdet2_seg_d1",nmatch_subdet2);
-  AddVarVF(output(),matched_sfg_subdet2_seg_d2,"matched_sfg_subdet2_seg_d2",nmatch_subdet2);
-  AddVarVF(output(),matched_sfg_subdet2_seg_angle,"matched_sfg_subdet2_seg_angle",nmatch_subdet2);
+  if (SaveAligned) {
+    // one entry per matched group of subdet segments
+    AddVarVF(output(),matched_sfg_edep_sum,"matched_sfg_edep_sum",nmatched);
+    AddVarVF(output(),matched_momloss,"matched_momloss",nmatched);
+    AddVarVF(output(),matched_eneloss,"matched_eneloss",nmatched);
+    AddVarVF(output(),matched_subdet1_inip,"matched_subdet1_inip",nmatch_subdet1);
+    AddVarVF(output(),matched_subdet2_inip,"matched_subdet2_inip",nmatch_subdet2);
+    AddVarMF(output(),matched_subdet1_inipos,"matched_subdet1_inipos",nmatch_subdet1,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_subdet2_inipos,"matched_subdet2_inipos",nmatch_subdet1,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_subdet1_finpos,"matched_subdet1_finpos",nmatch_subdet1,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_subdet2_finpos,"matched_subdet2_finpos",nmatch_subdet1,-MAXSFGSEG,3);
+     
+    // angles and orthogonal distances between segments
+    // TODO update and do only d1 for closest start/end points
+    // once track sense is reliable
+    AddVarVF(output(),matched_sfg_subdet1_seg_d1,"matched_sfg_subdet1_seg_d1",nmatch_subdet1);
+    AddVarVF(output(),matched_sfg_subdet1_seg_d2,"matched_sfg_subdet1_seg_d2",nmatch_subdet1);
+    AddVarVF(output(),matched_sfg_subdet1_seg_angle,"matched_sfg_subdet1_seg_angle",nmatch_subdet1);
+    AddVarVF(output(),matched_sfg_subdet2_seg_d1,"matched_sfg_subdet2_seg_d1",nmatch_subdet2);
+    AddVarVF(output(),matched_sfg_subdet2_seg_d2,"matched_sfg_subdet2_seg_d2",nmatch_subdet2);
+    AddVarVF(output(),matched_sfg_subdet2_seg_angle,"matched_sfg_subdet2_seg_angle",nmatch_subdet2);
 
-  // details on the sfg segments that are part of manually matched track groups
-  AddVarMF(output(),matched_sfg_inipos,"matched_sfg_inipos",nmatchsfg,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_sfg_finpos,"matched_sfg_finpos",nmatchsfg,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_sfg_inidir,"matched_sfg_inidir",nmatchsfg,-MAXSFGSEG,3);
-  AddVarMF(output(),matched_sfg_findir,"matched_sfg_findir",nmatchsfg,-MAXSFGSEG,3);
-  AddVarVF(output(),matched_sfgnode_nr,"matched_sfgnode_nr",nsfgnodes_matched);
-  AddVarMF(output(),matched_sfgnode_pos,"matched_sfgnode_pos",nsfgnodes_matched,-NMAXNODE,3);
-  AddVarVF(output(),matched_sfgnode_edepo,"matched_sfgnode_edepo",nsfgnodes_matched);
-  AddVarVF(output(),matched_sfgnode_edepo_smooth,"matched_sfgnode_edepo_smooth",nsfgnodes_matched);
+    // details on the sfg segments that are part of manually matched track groups
+    AddVarMF(output(),matched_sfg_inipos,"matched_sfg_inipos",nmatchsfg,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_sfg_finpos,"matched_sfg_finpos",nmatchsfg,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_sfg_inidir,"matched_sfg_inidir",nmatchsfg,-MAXSFGSEG,3);
+    AddVarMF(output(),matched_sfg_findir,"matched_sfg_findir",nmatchsfg,-MAXSFGSEG,3);
+    AddVarVF(output(),matched_sfgnode_nr,"matched_sfgnode_nr",nsfgnodes_matched);
+    AddVarMF(output(),matched_sfgnode_pos,"matched_sfgnode_pos",nsfgnodes_matched,-NMAXNODE,3);
+    AddVarVF(output(),matched_sfgnode_edepo,"matched_sfgnode_edepo",nsfgnodes_matched);
+    AddVarVF(output(),matched_sfgnode_edepo_smooth,"matched_sfgnode_edepo_smooth",nsfgnodes_matched);
+  }
 
 }
 
@@ -328,25 +331,42 @@ void sfgCrossingControlSamples::FillMicroTreeRecon(){
 //********************************************************************
 
   // manually matched segments for events with only stopping tracks
-  if(box().MatchCandSFG_Subdet1_Subdet2.size()==0 && box().MatchCandSFG_Subdet1.size() > 0) {
+  if (SaveAligned) {
+    if(box().MatchCandSFG_Subdet1_Subdet2.size()==0 && box().MatchCandSFG_Subdet1.size() > 0) {
 
-    for (auto match_group : box().MatchCandSFG_Subdet1) {
-      float before_mom = 0;
-      float det1_inipos[3];
-      float det1_finpos[3];
-      float sfg_inipos[3];
-      float sfg_finpos[3];
-      float det1_inidir[3];
-      float det1_findir[3];
-      float det1_posvec[3];
-      float sfg_inidir[3];
-      float sfg_findir[3];
-      std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
-      AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
-      if (before_trk->nHATSegments > 0) {
-        for (int i=0; i<before_trk->nHATSegments; i++) {
-          AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
-          if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+      for (auto match_group : box().MatchCandSFG_Subdet1) {
+        float before_mom = 0;
+        float det1_inipos[3];
+        float det1_finpos[3];
+        float sfg_inipos[3];
+        float sfg_finpos[3];
+        float det1_inidir[3];
+        float det1_findir[3];
+        float det1_posvec[3];
+        float sfg_inidir[3];
+        float sfg_findir[3];
+        std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
+        AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
+        if (before_trk->nHATSegments > 0) {
+          for (int i=0; i<before_trk->nHATSegments; i++) {
+            AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
+            if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+              before_mom = before_p->Momentum;
+              for (int j=0; j<3; j++) {
+                det1_inipos[j] = before_p->PositionStart[j];
+                det1_finpos[j] = before_p->PositionEnd[j];
+                det1_inidir[j] = before_p->DirectionStart[j];
+                det1_findir[j] = before_p->DirectionEnd[j];
+                det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+              }
+              output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+              output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+            }
+          }
+        } else if (before_trk->nTPCSegments > 0) {
+          // only save TPC1
+          AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
+          if (before_p) {
             before_mom = before_p->Momentum;
             for (int j=0; j<3; j++) {
               det1_inipos[j] = before_p->PositionStart[j];
@@ -358,128 +378,128 @@ void sfgCrossingControlSamples::FillMicroTreeRecon(){
             output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
             output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
           }
-        }
-      } else if (before_trk->nTPCSegments > 0) {
-        // only save TPC1
-        AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
-        if (before_p) {
-          before_mom = before_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det1_inipos[j] = before_p->PositionStart[j];
-            det1_finpos[j] = before_p->PositionEnd[j];
-            det1_inidir[j] = before_p->DirectionStart[j];
-            det1_findir[j] = before_p->DirectionEnd[j];
-            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+        } else if (before_trk->nP0DSegments > 0) {
+          AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
+          if (before_p) {
+            //before_mom = before_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det1_inipos[j] = before_p->PositionStart[j];
+              det1_finpos[j] = before_p->PositionEnd[j];
+              det1_inidir[j] = before_p->DirectionStart[j];
+              det1_findir[j] = before_p->DirectionEnd[j];
+              det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
           }
-          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
         }
-      } else if (before_trk->nP0DSegments > 0) {
-        AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
-        if (before_p) {
-          //before_mom = before_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det1_inipos[j] = before_p->PositionStart[j];
-            det1_finpos[j] = before_p->PositionEnd[j];
-            det1_inidir[j] = before_p->DirectionStart[j];
-            det1_findir[j] = before_p->DirectionEnd[j];
-            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+        // sfg Edep 
+        float edep_sum = 0;
+        std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
+        int count= 0;
+        for (auto sfg_cand : sfg_cands) {
+          AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
+          if (!sfg_trk) continue;
+
+          AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
+          if (!sfg_seg) continue;
+          // use pos and dir of longest segment later for angles
+          output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
+          output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
+          output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
+          output().IncrementCounter(nmatchsfg);
+          if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
+          if (SaveSFGNodes) {
+            std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
+            for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
+
+              AnaNode *node = sfg_seg->Nodes[i];
+              if (!node) continue;
+
+              output().FillVectorVar(matched_sfgnode_nr,i);
+
+              // Position
+              output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
+
+              // Energy deposition
+              output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
+              // Smoothed energy deposition
+              output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
+              // Update counter
+              output().IncrementCounter(nsfgnodes_matched);
+
+            } // End of SFG node loop
           }
-          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+          if (count == 0) {
+            for (int j=0; j<3; j++) {
+              sfg_inipos[j] = sfg_seg->PositionStart[j];
+              sfg_finpos[j] = sfg_seg->PositionEnd[j];
+              sfg_inidir[j] = sfg_seg->DirectionStart[j];
+              sfg_findir[j] = sfg_seg->DirectionEnd[j];
+            }
+            count++;
+          }
         }
+        
+        // all angles and offsets calculated wrt longest sfgd segment
+        float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
+        float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
+        float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
+        output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
+        output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
+        output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
+
+        // Save to output
+        output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
+        output().IncrementCounter(nmatched);
+        output().FillVectorVar(matched_subdet1_inip,before_mom);
+        output().IncrementCounter(nmatch_subdet1);
+        
       }
-      // sfg Edep 
-      float edep_sum = 0;
-      std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
-      int count= 0;
-      for (auto sfg_cand : sfg_cands) {
-        AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
-        if (!sfg_trk) continue;
-
-        AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
-        if (!sfg_seg) continue;
-        // use pos and dir of longest segment later for angles
-        output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
-        output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
-        output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
-        output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
-        output().IncrementCounter(nmatchsfg);
-        if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
-        if (SaveSFGNodes) {
-          std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
-          for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
-
-            AnaNode *node = sfg_seg->Nodes[i];
-            if (!node) continue;
-
-            output().FillVectorVar(matched_sfgnode_nr,i);
-
-            // Position
-            output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
-
-            // Energy deposition
-            output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
-            // Smoothed energy deposition
-            output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
-            // Update counter
-            output().IncrementCounter(nsfgnodes_matched);
-
-          } // End of SFG node loop
-        }
-        if (count == 0) {
-          for (int j=0; j<3; j++) {
-            sfg_inipos[j] = sfg_seg->PositionStart[j];
-            sfg_finpos[j] = sfg_seg->PositionEnd[j];
-            sfg_inidir[j] = sfg_seg->DirectionStart[j];
-            sfg_findir[j] = sfg_seg->DirectionEnd[j];
-          }
-          count++;
-        }
-      }
-      
-      // all angles and offsets calculated wrt longest sfgd segment
-      float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
-      float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
-      float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
-      output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
-      output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
-      output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
-
-      // Save to output
-      output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
-      output().IncrementCounter(nmatched);
-      output().FillVectorVar(matched_subdet1_inip,before_mom);
-      output().IncrementCounter(nmatch_subdet1);
-      
     }
-  }
-  if(box().MatchCandSFG_Subdet1_Subdet2.size()>0) {
+    if(box().MatchCandSFG_Subdet1_Subdet2.size()>0) {
 
-    for (auto match_group : box().MatchCandSFG_Subdet1_Subdet2) {
+      for (auto match_group : box().MatchCandSFG_Subdet1_Subdet2) {
 
-      float before_mom = 0;
-      float after_mom = 0;
-      float det1_inipos[3];
-      float det1_finpos[3];
-      float sfg_inipos[3];
-      float sfg_finpos[3];
-      float det2_inipos[3];
-      float det2_finpos[3];
-      float det1_inidir[3];
-      float det1_findir[3];
-      float det1_posvec[3];
-      float sfg_inidir[3];
-      float sfg_findir[3];
-      float det2_inidir[3];
-      float det2_findir[3];
-      float det2_posvec[3];
-      std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
-      AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
-      if (before_trk->nHATSegments > 0) {
-        for (int i=0; i<before_trk->nHATSegments; i++) {
-          AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
-          if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+        float before_mom = 0;
+        float after_mom = 0;
+        float det1_inipos[3];
+        float det1_finpos[3];
+        float sfg_inipos[3];
+        float sfg_finpos[3];
+        float det2_inipos[3];
+        float det2_finpos[3];
+        float det1_inidir[3];
+        float det1_findir[3];
+        float det1_posvec[3];
+        float sfg_inidir[3];
+        float sfg_findir[3];
+        float det2_inidir[3];
+        float det2_findir[3];
+        float det2_posvec[3];
+        std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(match_group);
+        AnaTrackB *before_trk = dynamic_cast<AnaTrackB*>(before_cand.get());
+        if (before_trk->nHATSegments > 0) {
+          for (int i=0; i<before_trk->nHATSegments; i++) {
+            AnaHATParticle *before_p = dynamic_cast<AnaHATParticle*>(before_trk->HATSegments[i]);
+            if (before_p->PositionStart[1] > 0 && before_p->Momentum > 0) {
+              before_mom = before_p->Momentum;
+              for (int j=0; j<3; j++) {
+                det1_inipos[j] = before_p->PositionStart[j];
+                det1_finpos[j] = before_p->PositionEnd[j];
+                det1_inidir[j] = before_p->DirectionStart[j];
+                det1_findir[j] = before_p->DirectionEnd[j];
+                det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+              }
+              output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+              output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
+            }
+          }
+        } else if (before_trk->nTPCSegments > 0) {
+          // only save TPC1
+          AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
+          if (before_p) {
             before_mom = before_p->Momentum;
             for (int j=0; j<3; j++) {
               det1_inipos[j] = before_p->PositionStart[j];
@@ -491,44 +511,43 @@ void sfgCrossingControlSamples::FillMicroTreeRecon(){
             output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
             output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
           }
-        }
-      } else if (before_trk->nTPCSegments > 0) {
-        // only save TPC1
-        AnaTPCParticle *before_p = dynamic_cast<AnaTPCParticle*>(before_trk->TPCSegments[0]);
-        if (before_p) {
-          before_mom = before_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det1_inipos[j] = before_p->PositionStart[j];
-            det1_finpos[j] = before_p->PositionEnd[j];
-            det1_inidir[j] = before_p->DirectionStart[j];
-            det1_findir[j] = before_p->DirectionEnd[j];
-            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+        } else if (before_trk->nP0DSegments > 0) {
+          AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
+          if (before_p) {
+            //before_mom = before_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det1_inipos[j] = before_p->PositionStart[j];
+              det1_finpos[j] = before_p->PositionEnd[j];
+              det1_inidir[j] = before_p->DirectionStart[j];
+              det1_findir[j] = before_p->DirectionEnd[j];
+              det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
           }
-          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
         }
-      } else if (before_trk->nP0DSegments > 0) {
-        AnaP0DParticleB* before_p = dynamic_cast<AnaP0DParticleB*>(before_trk->P0DSegments[0]);
-        if (before_p) {
-          //before_mom = before_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det1_inipos[j] = before_p->PositionStart[j];
-            det1_finpos[j] = before_p->PositionEnd[j];
-            det1_inidir[j] = before_p->DirectionStart[j];
-            det1_findir[j] = before_p->DirectionEnd[j];
-            det1_posvec[j] = before_p->PositionEnd[j]-before_p->PositionStart[j];
+        // track after sfg
+        std::shared_ptr<AnaParticleMomB> after_cand = std::get<2>(match_group);
+        AnaTrackB *after_trk = dynamic_cast<AnaTrackB*>(after_cand.get());
+        if (after_trk->nHATSegments > 0) {
+          for (int i=0; i<after_trk->nHATSegments; i++) {
+            AnaHATParticle *after_p = dynamic_cast<AnaHATParticle*>(after_trk->HATSegments[i]);
+            if (after_p->PositionStart[1] < 0 && after_p->Momentum > 0) {
+              after_mom = after_p->Momentum;
+              for (int j=0; j<3; j++) {
+                det2_inipos[j] = after_p->PositionStart[j];
+                det2_finpos[j] = after_p->PositionEnd[j];
+                det2_inidir[j] = after_p->DirectionStart[j];
+                det2_findir[j] = after_p->DirectionEnd[j];
+                det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+              }
+              output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
+              output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
+            }
           }
-          output().FillMatrixVarFromArray(matched_subdet1_inipos,before_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet1_finpos,before_p->PositionEnd,3);
-        }
-      }
-      // track after sfg
-      std::shared_ptr<AnaParticleMomB> after_cand = std::get<2>(match_group);
-      AnaTrackB *after_trk = dynamic_cast<AnaTrackB*>(after_cand.get());
-      if (after_trk->nHATSegments > 0) {
-        for (int i=0; i<after_trk->nHATSegments; i++) {
-          AnaHATParticle *after_p = dynamic_cast<AnaHATParticle*>(after_trk->HATSegments[i]);
-          if (after_p->PositionStart[1] < 0 && after_p->Momentum > 0) {
+        } else if (after_trk->nTPCSegments > 0) {
+          AnaTPCParticle *after_p = dynamic_cast<AnaTPCParticle*>(after_trk->TPCSegments[0]);
+          if (after_p) {
             after_mom = after_p->Momentum;
             for (int j=0; j<3; j++) {
               det2_inipos[j] = after_p->PositionStart[j];
@@ -540,113 +559,99 @@ void sfgCrossingControlSamples::FillMicroTreeRecon(){
             output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
             output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
           }
-        }
-      } else if (after_trk->nTPCSegments > 0) {
-        AnaTPCParticle *after_p = dynamic_cast<AnaTPCParticle*>(after_trk->TPCSegments[0]);
-        if (after_p) {
-          after_mom = after_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det2_inipos[j] = after_p->PositionStart[j];
-            det2_finpos[j] = after_p->PositionEnd[j];
-            det2_inidir[j] = after_p->DirectionStart[j];
-            det2_findir[j] = after_p->DirectionEnd[j];
-            det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+        } else if (after_trk->nP0DSegments > 0) {
+          AnaP0DParticleB* after_p = dynamic_cast<AnaP0DParticleB*>(after_trk->P0DSegments[0]);
+          if (after_p) {
+            //after_mom = after_p->Momentum;
+            for (int j=0; j<3; j++) {
+              det2_inipos[j] = after_p->PositionStart[j];
+              det2_finpos[j] = after_p->PositionEnd[j];
+              det2_inidir[j] = after_p->DirectionStart[j];
+              det2_findir[j] = after_p->DirectionEnd[j];
+              det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+            }
+            output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
+            output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
           }
-          output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
         }
-      } else if (after_trk->nP0DSegments > 0) {
-        AnaP0DParticleB* after_p = dynamic_cast<AnaP0DParticleB*>(after_trk->P0DSegments[0]);
-        if (after_p) {
-          //after_mom = after_p->Momentum;
-          for (int j=0; j<3; j++) {
-            det2_inipos[j] = after_p->PositionStart[j];
-            det2_finpos[j] = after_p->PositionEnd[j];
-            det2_inidir[j] = after_p->DirectionStart[j];
-            det2_findir[j] = after_p->DirectionEnd[j];
-            det2_posvec[j] = after_p->PositionEnd[j]-after_p->PositionStart[j];
+        // sfg Edep 
+        float edep_sum = 0;
+        std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
+        int count= 0;
+        for (auto sfg_cand : sfg_cands) {
+          AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
+          if (!sfg_trk) continue;
+
+          AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
+          if (!sfg_seg) continue;
+
+          output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
+          output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
+          output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
+          output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
+          output().IncrementCounter(nmatchsfg);
+
+          if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
+
+          if (SaveSFGNodes) {
+            std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
+            for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
+
+              AnaNode *node = sfg_seg->Nodes[i];
+              if (!node) continue;
+
+              // Position
+              output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
+
+              // Energy deposition
+              output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
+              // Smoothed energy deposition
+              output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
+              // Update counter
+              output().IncrementCounter(nsfgnodes_matched);
+
+            } // End of SFG node loop
           }
-          output().FillMatrixVarFromArray(matched_subdet2_inipos,after_p->PositionStart,3);
-          output().FillMatrixVarFromArray(matched_subdet2_finpos,after_p->PositionEnd,3);
+
+          // use pos and dir of longest segment later for angles
+          if (count == 0) {
+            for (int j=0; j<3; j++) {
+              sfg_inipos[j] = sfg_seg->PositionStart[j];
+              sfg_finpos[j] = sfg_seg->PositionEnd[j];
+              sfg_inidir[j] = sfg_seg->DirectionStart[j];
+              sfg_findir[j] = sfg_seg->DirectionEnd[j];
+            }
+            count++;
+          }
         }
+        
+        // all angles and offsets calculated wrt longest sfgd segment
+        
+        float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
+        float det2_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(sfg_findir,det2_inidir))*180/M_PI;
+        float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
+        float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
+        float det2_d1 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_inipos);
+        float det2_d2 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_finpos);
+        output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
+        output().FillVectorVar(matched_sfg_subdet2_seg_angle, (float)det2_angle);
+        output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
+        output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
+        output().FillVectorVar(matched_sfg_subdet2_seg_d1, (float)det2_d1);
+        output().FillVectorVar(matched_sfg_subdet2_seg_d2, (float)det2_d2);
+
+        // Save to output
+        output().FillVectorVar(matched_momloss,before_mom - after_mom);
+        float eneloss = std::sqrt(std::pow(before_mom,2)+std::pow(105,2)) - std::sqrt(std::pow(after_mom,2)+std::pow(105,2));
+        output().FillVectorVar(matched_eneloss,eneloss);
+        output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
+        output().IncrementCounter(nmatched);
+        output().FillVectorVar(matched_subdet1_inip,before_mom);
+        output().IncrementCounter(nmatch_subdet1);
+        output().FillVectorVar(matched_subdet2_inip,after_mom);
+        output().IncrementCounter(nmatch_subdet2);
+        
       }
-      // sfg Edep 
-      float edep_sum = 0;
-      std::vector<std::shared_ptr<AnaParticleMomB>> sfg_cands = std::get<0>(match_group);
-      int count= 0;
-      for (auto sfg_cand : sfg_cands) {
-        AnaTrackB *sfg_trk = dynamic_cast<AnaTrackB*>(sfg_cand.get());
-        if (!sfg_trk) continue;
-
-        AnaSFGParticle *sfg_seg = dynamic_cast<AnaSFGParticle*>(sfg_trk->SFGSegments[0]);
-        if (!sfg_seg) continue;
-
-        output().FillMatrixVarFromArray(matched_sfg_inipos,sfg_trk->PositionStart,3);
-        output().FillMatrixVarFromArray(matched_sfg_finpos,sfg_trk->PositionEnd,3);
-        output().FillMatrixVarFromArray(matched_sfg_inidir,sfg_trk->DirectionStart,3);
-        output().FillMatrixVarFromArray(matched_sfg_findir,sfg_trk->DirectionEnd,3);
-        output().IncrementCounter(nmatchsfg);
-
-        if (sfg_seg->EDeposit > 0) edep_sum += sfg_seg->EDeposit;
-
-        if (SaveSFGNodes) {
-          std::vector<float> node_edepo_smooth_vec = UpgradeSFGdEdXUtils::SmoothNodeEnergy(sfg_seg);
-          for(int i = 0; i < (int)sfg_seg->Nodes.size(); i++){
-
-            AnaNode *node = sfg_seg->Nodes[i];
-            if (!node) continue;
-
-            // Position
-            output().FillMatrixVarFromArray(matched_sfgnode_pos,node->Position,3);
-
-            // Energy deposition
-            output().FillVectorVar(matched_sfgnode_edepo,node->EDeposit);
-            // Smoothed energy deposition
-            output().FillVectorVar(matched_sfgnode_edepo_smooth,node_edepo_smooth_vec[i]);
-            // Update counter
-            output().IncrementCounter(nsfgnodes_matched);
-
-          } // End of SFG node loop
-        }
-
-        // use pos and dir of longest segment later for angles
-        if (count == 0) {
-          for (int j=0; j<3; j++) {
-            sfg_inipos[j] = sfg_seg->PositionStart[j];
-            sfg_finpos[j] = sfg_seg->PositionEnd[j];
-            sfg_inidir[j] = sfg_seg->DirectionStart[j];
-            sfg_findir[j] = sfg_seg->DirectionEnd[j];
-          }
-          count++;
-        }
-      }
-      
-      // all angles and offsets calculated wrt longest sfgd segment
-      
-      float det1_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(det1_findir,sfg_inidir))*180/M_PI;
-      float det2_angle = std::acos(SFGCrossingSelectionUtils::calculateAngle(sfg_findir,det2_inidir))*180/M_PI;
-      float det1_d1 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_inipos);
-      float det1_d2 = SFGCrossingSelectionUtils::distanceToLine(det1_finpos,det1_posvec,sfg_finpos);
-      float det2_d1 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_inipos);
-      float det2_d2 = SFGCrossingSelectionUtils::distanceToLine(det2_finpos,det2_posvec,sfg_finpos);
-      output().FillVectorVar(matched_sfg_subdet1_seg_angle, (float)det1_angle);
-      output().FillVectorVar(matched_sfg_subdet2_seg_angle, (float)det2_angle);
-      output().FillVectorVar(matched_sfg_subdet1_seg_d1, (float)det1_d1);
-      output().FillVectorVar(matched_sfg_subdet1_seg_d2, (float)det1_d2);
-      output().FillVectorVar(matched_sfg_subdet2_seg_d1, (float)det2_d1);
-      output().FillVectorVar(matched_sfg_subdet2_seg_d2, (float)det2_d2);
-
-      // Save to output
-      output().FillVectorVar(matched_momloss,before_mom - after_mom);
-      float eneloss = std::sqrt(std::pow(before_mom,2)+std::pow(105,2)) - std::sqrt(std::pow(after_mom,2)+std::pow(105,2));
-      output().FillVectorVar(matched_eneloss,eneloss);
-      output().FillVectorVar(matched_sfg_edep_sum,edep_sum);
-      output().IncrementCounter(nmatched);
-      output().FillVectorVar(matched_subdet1_inip,before_mom);
-      output().IncrementCounter(nmatch_subdet1);
-      output().FillVectorVar(matched_subdet2_inip,after_mom);
-      output().IncrementCounter(nmatch_subdet2);
-      
     }
   }
 
@@ -882,14 +887,6 @@ void sfgCrossingControlSamples::FillMicroTreeTrue(){
   // true particle associated w main track
   if (!box().MainTrack) return;
   AnaTrueParticle* track = dynamic_cast<AnaTrueParticle*>(box().MainTrack->GetTrueParticle());
-
-  // instead select the particle corresponding to first matched track's det1 segment
-  /*
-  if (box().MatchCandSFG_Subdet1_Subdet2.size() < 1) return;
-  std::shared_ptr<AnaParticleMomB> before_cand = std::get<1>(box().MatchCandSFG_Subdet1_Subdet2[0]);
-  AnaTrackB *trackb = dynamic_cast<AnaTrackB*>(before_cand.get());
-  AnaTrueParticle* track = dynamic_cast<AnaTrueParticle*>(trackb->GetTrueParticle());
-  */
 
   if (track) {
 

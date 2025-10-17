@@ -8,3 +8,5 @@
   Save individual hits and/or nodes in the sfg
   < sfgCrossingControlSamples.SaveSFGHits = 0 >
   < sfgCrossingControlSamples.SaveSFGNodes = 0 >
+  < sfgCrossingControlSamples.SaveManuallyAlignedObjs = 1 >
+
