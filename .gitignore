@@ -1,0 +1,13 @@
+# Ignore large data files
+*.root
+*.csv
+*.h5
+*.zip
+
+# Ignore local config / temporary files
+*.log
+*.tmp
+*.swp
+*.jpg
+*.png
+*.jpeg
