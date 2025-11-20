@@ -221,11 +221,6 @@ void sfgCrossingSelection::DefineSteps(){
   AddStep(3,2,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments());
   AddStep(3,2,StepBase::kCut,"Global track TOF indicates negative x dir",new InvertedStep(new SFGCrossingSelectionSteps::TrackDirectionFromTOFAlongPosX()));
 
-  // tof segment found
-  AddStep(3,1,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive());
-  // tof segment on global track
-  AddStep(3,1,StepBase::kCut,"Global track has two TOF segments",new SFGCrossingSelectionSteps::GlobalTrackHasTwoTOFSegments());
-
   // Left right and right left tracks
   // tof segment found
   AddStep(4,StepBase::kCut,"Two TOF modules active",new SFGCrossingSelectionSteps::TwoTOFModulesActive());
