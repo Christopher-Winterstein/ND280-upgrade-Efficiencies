@@ -208,7 +208,6 @@ void sfgCrossingSelection::DefineSteps(){
   // for a proper selection of stopping tracks refer to the upgradeStoppingControl sample.
   AddStep(3,StepBase::kCut,"At least one segment in bottomHAT",new SFGCrossingSelectionSteps::TrackSegInSubdetCut(SubDetId::kBottomHAT));
   AddStep(3,StepBase::kCut,"Segment in bottomHAT algned with SFG",new SFGCrossingSelectionSteps::FindSubDetSegInLineWithSFGSegCut(SubDetId::kBottomHAT,true));
-  AddStep(3,StepBase::kCut,"No matched segment in bottomHAT",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kBottomHAT));
   AddStep(3,StepBase::kCut,"No matched segment for SFG-TPC",new SFGCrossingSelectionSteps::NoSubDetSegInLineWithSFGSegCut(SubDetId::kTPC1));
   AddStep(3,StepBase::kCut,"BottomHAT segment quality",new SFGCrossingSelectionSteps::HATorTPCSegQualityCut(SubDetId::kBottomHAT));
   AddStep(3,StepBase::kCut,"Global track has at least one segment in bottomHAT",new SFGCrossingSelectionSteps::GlobalTrackSegInSubdetCut(SubDetId::kBottomHAT));
