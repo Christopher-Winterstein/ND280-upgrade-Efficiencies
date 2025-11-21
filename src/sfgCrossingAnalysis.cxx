@@ -1060,7 +1060,20 @@ void sfgCrossingControlSamples::FillToyVarsInMicroTrees(bool addBase){
 bool sfgCrossingControlSamples::CheckFillTruthTree(const AnaTrueVertex& vtx){
 //********************************************************************
 
-  return true;
+  if(vtx.nTrueParticles > 0) {
+
+      AnaTrueParticle* track; 
+
+      for(int i = 0; i<vtx.nTrueParticles; i++){
+
+        track = static_cast<AnaTrueParticle*>(vtx.TrueParticles[i]);
+        if (anaUtils::TrueParticleCrossesSFG(track)) return true;
+
+      }
+
+  } 
+
+  return false;
 
 }
 
