@@ -4174,3 +4174,1417 @@ In denominator but not numerator (creates inefficiency):
 *   171327 *     18094 *         5 *    200793 *
 ************************************************
 ==> 9 selected entries
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16774
+  underflow = 0
+  overflow  = 1
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26478
+  underflow = 1
+  overflow  = 2
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16774
+  underflow = 0
+  overflow  = 1
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26476
+  underflow = 0
+  overflow  = 5
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16775
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26481
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14615
+  underflow = 118
+  overflow  = 134
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16575
+  underflow = 97
+  overflow  = 103
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26104
+  underflow = 195
+  overflow  = 182
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14615
+  underflow = 118
+  overflow  = 134
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16572
+  underflow = 106
+  overflow  = 97
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26117
+  underflow = 197
+  overflow  = 167
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14615
+  underflow = 118
+  overflow  = 134
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16575
+  underflow = 98
+  overflow  = 102
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26104
+  underflow = 194
+  overflow  = 183
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14615
+  underflow = 116
+  overflow  = 136
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16570
+  underflow = 103
+  overflow  = 102
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26125
+  underflow = 167
+  overflow  = 189
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16753
+  underflow = 11
+  overflow  = 11
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26433
+  underflow = 19
+  overflow  = 29
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 14867
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 16750
+  underflow = 18
+  overflow  = 7
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 26451
+  underflow = 22
+  overflow  = 8
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14867 (not weighted; under/overflow included) 
+  integral  = 8612
+  underflow = 0
+  overflow  = 6255
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16775 (not weighted; under/overflow included) 
+  integral  = 10088
+  underflow = 0
+  overflow  = 6687
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 26481 (not weighted; under/overflow included) 
+  integral  = 15796
+  underflow = 0
+  overflow  = 10685
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25978
+  underflow = 0
+  overflow  = 1
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16592
+  underflow = 1
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25975
+  underflow = 4
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16593
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25979
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14496
+  underflow = 82
+  overflow  = 104
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16451
+  underflow = 76
+  overflow  = 66
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25721
+  underflow = 114
+  overflow  = 144
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14494
+  underflow = 88
+  overflow  = 100
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16447
+  underflow = 84
+  overflow  = 62
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25730
+  underflow = 137
+  overflow  = 112
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14496
+  underflow = 82
+  overflow  = 104
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16451
+  underflow = 76
+  overflow  = 66
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25723
+  underflow = 115
+  overflow  = 141
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14496
+  underflow = 91
+  overflow  = 95
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16445
+  underflow = 84
+  overflow  = 64
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25728
+  underflow = 137
+  overflow  = 114
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16573
+  underflow = 13
+  overflow  = 7
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25937
+  underflow = 15
+  overflow  = 27
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 14682
+  underflow = 0
+  overflow  = 0
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 16574
+  underflow = 12
+  overflow  = 7
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 25941
+  underflow = 14
+  overflow  = 24
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 14682 (not weighted; under/overflow included) 
+  integral  = 8346
+  underflow = 0
+  overflow  = 6336
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 16593 (not weighted; under/overflow included) 
+  integral  = 9853
+  underflow = 0
+  overflow  = 6740
+ --------------------------------------------------------
+
+If it crashes you should maybe use GetLastStackTotal instead.
+ --------------------------------------------------------
+ Statistics
+  entries   = 25979 (not weighted; under/overflow included) 
+  integral  = 15280
+  underflow = 0
+  overflow  = 10699
+ --------------------------------------------------------
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.630 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.685 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+
+
+
+EffiVsLength
+
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8612
+Numerator: 8612 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 10088
+Numerator: 10088 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15796
+Numerator: 15796 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.077 +0.105-0.105)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 8346
+Numerator: 8269 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.627 +0.117-0.117)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 9853
+Numerator: 9718 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.688 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 15280
+Numerator: 15079 
+
+
+
+>>> Overlay matching delta plots
+Check in _cleaned: Input.Title is MC_HL4-40_full
+If it crashes you should maybe use GetLastStackTotal instead.
