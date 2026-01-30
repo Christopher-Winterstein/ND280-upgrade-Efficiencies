@@ -211,7 +211,7 @@ bool SFGCrossingSelectionSteps::FindMainTrkCut::Apply(AnaEventC& eventC, ToyBoxB
 
       if(!track) continue;
 
-      if (anaUtils::TrackUsesOnlyDet(*track,SubDetId::kSFG)) continue;
+      //if (anaUtils::TrackUsesOnlyDet(*track,SubDetId::kSFG)) continue;
 
       if (anaUtils::TrackUsesDet(*track,SubDetId::kSFG)) {
           count_sfg++;

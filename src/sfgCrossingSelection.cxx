@@ -20,7 +20,7 @@ void sfgCrossingSelection::DefineSteps(){
 //********************************************************************
 
   // Event quality
-  AddStep(StepBase::kCut,"Event quality",new EventQualityCut(),true);
+  //AddStep(StepBase::kCut,"Event quality",new EventQualityCut(),true);
   // Correct track sense based on SFG - TOF time difference
   //AddStep(StepBase::kAction,"Corr sense from SFG - TOF",new UpgradeBaseSelectionSteps::CorrSenseFromSFGTOFAction());  
 

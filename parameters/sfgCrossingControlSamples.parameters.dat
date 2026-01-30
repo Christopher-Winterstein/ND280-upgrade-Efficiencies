@@ -3,10 +3,10 @@
   ----------------------------------------
 
   Minimum accumulative level to save the output
-  < sfgCrossingControlSamples.MinAccumLevelToSave = 1 > 
+  < sfgCrossingControlSamples.MinAccumLevelToSave = 0 > 
 
   Save individual hits and/or nodes in the sfg
-  < sfgCrossingControlSamples.SaveSFGHits = 0 >
-  < sfgCrossingControlSamples.SaveSFGNodes = 0 >
-  < sfgCrossingControlSamples.SaveManuallyAlignedObjs = 0 >
+  < sfgCrossingControlSamples.SaveSFGHits = 1 >
+  < sfgCrossingControlSamples.SaveSFGNodes = 1 >
+  < sfgCrossingControlSamples.SaveManuallyAlignedObjs = 1 >
 

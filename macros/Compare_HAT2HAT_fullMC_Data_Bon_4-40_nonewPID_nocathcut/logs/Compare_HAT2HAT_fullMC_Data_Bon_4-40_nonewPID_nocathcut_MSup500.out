@@ -1,0 +1,821 @@
+
+
+
+MatchCountMap_XZ
+
+
+
+
+
+
+CountMap_XZ
+
+
+
+
+
+
+MatchEffiMap_XZ
+
+
+
+
+
+
+EffiMap_XZ
+
+
+
+
+
+
+MatchEffiVsLength
+
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.081 +0.119-0.119)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.596 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.825 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (97.479 +0.134-0.134)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13644
+Numerator: 13300 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (95.051 +0.141-0.141)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 23820
+Numerator: 22641 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (95.467 +0.108-0.108)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 37187
+Numerator: 35498 
+
+
+
+
+
+MatchEffiVsMomentum
+
+
+
+ -> Efficiency, that MC_HL4-40_full = (97.602 +0.153-0.153)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.270 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.516 +0.092-0.092)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.604 +0.065-0.065)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (98.649 +0.091-0.091)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.858 +0.067-0.067)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+
+
+
+MatchEffiVsPosition
+
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, that MC_HL4-40_full = (98.071 +0.120-0.120)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 12967 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (97.590 +0.102-0.102)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 21903 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (97.819 +0.078-0.078)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34139 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (99.306 +0.073-0.073)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (97.843 +0.099-0.099)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (98.035 +0.076-0.076)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (98.288 +0.114-0.114)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12743 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (96.501 +0.125-0.125)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 20908 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (96.874 +0.095-0.095)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 32786 
+
+
+
+
+
+EffiVsMomentum
+
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 13222 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 22444 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34900 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12832 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 21369 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 33443 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 13222 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 22444 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34900 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12832 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 21369 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 33443 
+
+
+ -> Efficiency, that MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 13222
+Numerator: 13222 
+
+
+ -> Efficiency, that Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 22444
+Numerator: 22444 
+
+
+ -> Efficiency, that Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 34900
+Numerator: 34900 
+
+
+ -> Efficiency, bhat MC_HL4-40_full = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 344068
+Denominator: 12965
+Numerator: 12832 
+
+
+ -> Efficiency, bhat Data_18009_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 126451
+Denominator: 21666
+Numerator: 21369 
+
+
+ -> Efficiency, bhat Data_18094_HL4-40 = (100.000 +0.000-0.000)%
+
+
+Tree: Name: ana Title: 20
+Total: 193228
+Denominator: 33844
+Numerator: 33443 
+
+
+
+
+
+EffiVsPosition
+
+
+
+File:  MC_HL4-40_full  in bin  15  (seletrk_proj_thatbhat_inipos[0] spanning 120.0 -> 200.0)
+In denominator:
